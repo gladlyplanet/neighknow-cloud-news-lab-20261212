@@ -98,8 +98,10 @@ def page(snapshot,locale,manual=False):
             scope.append(t('原产地 ','Origins ')+', '.join(r['origins']) if en else '原产地 '+'、'.join(COUNTRIES[x] for x in r['origins']))
         if r['category']=='alert':
             scope.append(t('生效时间 ','Commencement ')+fmt(r.get('effective'),en))
-        return ('<article><h3>'+escape(r['title'][int(en)])+'</h3><p class="original">'+escape(r['originalTitle'])+
-         '</p><p class="time">'+escape(info)+'</p><p>'+escape(r['summary'][int(en)])+'</p>'+
+        title=r['title'][int(en)]
+        original='<p class="original">'+escape(r['originalTitle'])+'</p>' if title!=r['originalTitle'] else ''
+        return ('<article><h3>'+escape(title)+'</h3>'+original+
+         '<p class="time">'+escape(info)+'</p><p>'+escape(r['summary'][int(en)])+'</p>'+
          ('<p>'+escape(' · '.join(scope))+'</p>' if scope else '')+link(r)+'</article>')
     pieces=''.join('<section><h2>'+CATEGORIES[area][int(en)]+'</h2>'+(''.join(article(r) for r in data if r['category']==area) or
       '<p>'+t('本次没有可展示的核验记录','No verified record is displayed for this category.')+'</p>')+'</section>'
