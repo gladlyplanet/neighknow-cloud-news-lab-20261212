@@ -20,6 +20,7 @@ UA = 'NeighKnow-Cloud-Lab/1.0 (+https://buzchina.com/en/contact/)'
 ROOT = Path(__file__).parent
 SOURCES = json.loads((ROOT/'sources.json').read_text(encoding='utf-8'))
 MAX_REQUESTS = 55
+MAX_POLICY_REQUESTS = 20
 MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
 COUNTRIES = dict(zip(
     ['India','Taiwan','Turkey','Türkiye','Vietnam','China','Mexico','South Korea','United States','United Kingdom','Egypt','Indonesia','Thailand','Malaysia','Singapore','Canada','Australia','Japan','Pakistan','Norway','Kenya','Ghana'],
@@ -91,6 +92,8 @@ class Network:
     def __init__(self,limit=MAX_REQUESTS):
         self.limit=limit
         self.count=0
+        self.policy_count=0
+        self.lane='general'
         self.size=0
         self.log=[]
         self.robots={}
@@ -124,8 +127,12 @@ class Network:
         for _ in range(3):
             if self.count>=self.limit or time.monotonic()>=self.deadline:
                 raise Budget('request or wall-time ceiling')
+            if self.lane=='policy':
+                if self.policy_count>=MAX_POLICY_REQUESTS:
+                    raise Budget('policy request ceiling')
+                self.policy_count+=1
             self.count+=1
-            record={'url':current,'at':isotime()}
+            record={'url':current,'at':isotime(),'lane':self.lane}
             self.log.append(record)
             try:
                 with self.opener.open(Request(current,headers={'User-Agent':UA,'Accept-Encoding':'identity'}),timeout=6) as response:
@@ -360,6 +367,7 @@ class Harvest:
     def collect(self):
         for source in SOURCES:
             name=source['id']; count=self.net.count
+            self.net.lane='policy' if name in {'uk-tariff','uk-remedies'} else 'general'
             status={'required':source['required'],'index':source['index'],'status':'complete',
                     'scope':source['scope'],'discovered':0,'checked':0,'accepted':0}
             self.source_state[name]=status

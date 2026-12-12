@@ -189,10 +189,10 @@ def inspect(args,network=None,at=None):
         fetcher=Harvest(net,now.astimezone(BJ).date(),previous)
         discovered=fetcher.collect()
         incomplete=[k for k,v in fetcher.source_state.items() if v['required'] and v['status']!='complete']
-        stats=dict(requests=net.count,bytes=net.size,requestsLog=net.log,sourceCoverage=fetcher.source_state,
+        stats=dict(requests=net.count,policyRequests=getattr(net,'policy_count',0),bytes=net.size,requestsLog=net.log,sourceCoverage=fetcher.source_state,
             decisions=fetcher.log,held=fetcher.pending,independentlyVerified=len(discovered),missingRequired=incomplete,finished=isotime(),paidApiCalls=0)
         put(args.output/'harvest.json',stats)
-        run.update({k:stats[k] for k in ('requests','bytes','independentlyVerified','missingRequired','finished','paidApiCalls')})
+        run.update({k:stats[k] for k in ('requests','policyRequests','bytes','independentlyVerified','missingRequired','finished','paidApiCalls')})
         if incomplete:
             put(stage_file,dict(verified=fetcher.verified,blocked=incomplete,run=run))
             run['state']='incomplete'
