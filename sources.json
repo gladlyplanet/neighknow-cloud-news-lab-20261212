@@ -1,0 +1,169 @@
+[
+  {
+    "id": "ons",
+    "label": [
+      "英国国家统计局",
+      "Office for National Statistics"
+    ],
+    "host": "www.ons.gov.uk",
+    "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+    "adapter": "feed",
+    "paths": [
+      "/releases/"
+    ],
+    "license": "https://www.ons.gov.uk/help/termsandconditions",
+    "required": true,
+    "scope": "UK"
+  },
+  {
+    "id": "uk-tariff",
+    "label": [
+      "英国税务海关总署",
+      "HM Revenue & Customs"
+    ],
+    "host": "www.gov.uk",
+    "index": "https://www.gov.uk/government/collections/tariff-notices",
+    "adapter": "html",
+    "paths": [
+      "/guidance/"
+    ],
+    "license": "https://www.gov.uk/help/reuse-govuk-content",
+    "required": true,
+    "scope": "UK"
+  },
+  {
+    "id": "uk-remedies",
+    "label": [
+      "英国商业与贸易部",
+      "Department for Business and Trade"
+    ],
+    "host": "www.gov.uk",
+    "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+    "adapter": "uk-remedies",
+    "paths": [
+      "/government/publications/trade-remedies-notic"
+    ],
+    "license": "https://www.gov.uk/help/reuse-govuk-content",
+    "required": true,
+    "scope": "UK"
+  },
+  {
+    "id": "fcdo",
+    "label": [
+      "英国外交、联邦及发展事务部",
+      "Foreign, Commonwealth & Development Office"
+    ],
+    "host": "www.gov.uk",
+    "index": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+    "adapter": "feed",
+    "paths": [
+      "/government/speeches/",
+      "/government/news/",
+      "/government/publications/"
+    ],
+    "license": "https://www.gov.uk/help/reuse-govuk-content",
+    "required": false,
+    "scope": "全球／英国"
+  },
+  {
+    "id": "dbt",
+    "label": [
+      "英国商业与贸易部",
+      "Department for Business and Trade"
+    ],
+    "host": "www.gov.uk",
+    "index": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+    "adapter": "feed",
+    "paths": [
+      "/government/news/",
+      "/government/publications/",
+      "/guidance/"
+    ],
+    "license": "https://www.gov.uk/help/reuse-govuk-content",
+    "required": false,
+    "scope": "全球／英国"
+  },
+  {
+    "id": "xinhua-leaders",
+    "label": [
+      "新华社",
+      "Xinhua"
+    ],
+    "host": "english.news.cn",
+    "index": "https://english.news.cn/cnleaders/xistime/Latest.htm",
+    "adapter": "html",
+    "paths": [
+      "/20"
+    ],
+    "required": false,
+    "scope": "中国／全球",
+    "rights": "reference-only"
+  },
+  {
+    "id": "norway",
+    "label": [
+      "挪威政府",
+      "Government of Norway"
+    ],
+    "host": "www.regjeringen.no",
+    "index": "https://www.regjeringen.no/en/aktuelt/news/id2006120/",
+    "adapter": "html",
+    "paths": [
+      "/en/whats-new/",
+      "/en/aktuelt/"
+    ],
+    "required": false,
+    "scope": "北欧",
+    "rights": "reference-only"
+  },
+  {
+    "id": "kenya",
+    "label": [
+      "肯尼亚贸易主管部门",
+      "Kenya State Department for Trade"
+    ],
+    "host": "www.trade.go.ke",
+    "index": "https://www.trade.go.ke/index.php/news",
+    "adapter": "html",
+    "paths": [
+      "/index.php/",
+      "/news/"
+    ],
+    "required": false,
+    "scope": "东非",
+    "rights": "reference-only"
+  },
+  {
+    "id": "ghana",
+    "label": [
+      "加纳贸易与工业主管部门",
+      "Ghana Ministry of Trade and Industry"
+    ],
+    "host": "www.motigh.org",
+    "index": "https://www.motigh.org/",
+    "adapter": "html",
+    "paths": [
+      "/news/",
+      "/news"
+    ],
+    "required": false,
+    "scope": "西非",
+    "rights": "reference-only"
+  },
+  {
+    "id": "singapore",
+    "label": [
+      "新加坡能源、贸易与工业部",
+      "Singapore Ministry of Energy, Trade and Industry"
+    ],
+    "host": "www.meti.gov.sg",
+    "index": "https://www.meti.gov.sg/newsroom/",
+    "adapter": "html",
+    "paths": [
+      "/newsroom/"
+    ],
+    "required": false,
+    "scope": "东南亚",
+    "rights": "reference-only"
+  }
+]

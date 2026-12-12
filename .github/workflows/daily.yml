@@ -1,0 +1,83 @@
+name: Isolated daily news and alerts
+run-name: Cloud lab · ${{ github.event_name }} · ${{ github.event.schedule || 'manual' }} · ${{ github.run_id }}
+on:
+  workflow_dispatch:
+  schedule:
+    # Beijing 11:17 primary, 11:47 recovery. The second slot skips after a verified success.
+    - cron: '17 3 * * *'
+    - cron: '47 3 * * *'
+permissions: {}
+concurrency:
+  group: isolated-news-cloud-ledger
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.repository == 'gladlyplanet/neighknow-cloud-news-lab-20261212' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: state
+      - name: Discover and verify official entries
+        id: trial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export NEIGHKNOW_RUN_CREATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          python3 lab.py collect --store state --output out
+      - name: Record attempt and checkpoint
+        if: always() && steps.trial.outcome == 'success'
+        run: |
+          mkdir -p "state/runs/$GITHUB_RUN_ID"
+          cp out/run.json "state/runs/$GITHUB_RUN_ID/"
+          if test -f out/harvest.json; then cp out/harvest.json "state/runs/$GITHUB_RUN_ID/"; fi
+          git -C state config user.name 'github-actions[bot]'
+          git -C state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C state add -A
+          git -C state commit -m "Record isolated attempt $GITHUB_RUN_ID"
+          git -C state push origin HEAD:refs/heads/data
+      - uses: actions/configure-pages@v5
+        if: steps.trial.outputs.trial_state == 'needs-deploy'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.trial.outputs.trial_state == 'needs-deploy'
+        with:
+          path: out/site
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        if: steps.trial.outputs.trial_state == 'needs-deploy'
+        id: deploy
+      - name: Verify public bilingual snapshot and record successful day
+        if: steps.trial.outputs.trial_state == 'verify-existing' || (steps.trial.outputs.trial_state == 'needs-deploy' && steps.deploy.outcome == 'success')
+        shell: bash
+        run: |
+          python3 lab.py verify --store state --output out
+          cp out/receipt.json "state/runs/$GITHUB_RUN_ID/"
+          git -C state add -A
+          git -C state commit -m "Verify public isolated snapshot from $GITHUB_RUN_ID"
+          git -C state push origin HEAD:refs/heads/data
+          {
+            printf '### Verified isolated snapshot\n\n'
+            printf 'Run %s, event %s, checkout %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME" "$GITHUB_SHA"
+            printf '\x60\x60\x60json\n'
+            cat out/receipt.json
+            printf '\x60\x60\x60\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain last success and report a retryable failure
+        if: steps.trial.outputs.trial_state == 'incomplete'
+        run: |
+          echo "Required source checks were incomplete. Last verified public snapshot preserved." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+
