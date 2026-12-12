@@ -160,8 +160,9 @@ class Network:
 class Page(HTMLParser):
     def __init__(self,body):
         super().__init__(convert_charrefs=True)
+        self.raw=body.decode('utf-8-sig','replace')
         self.meta={};self.links=[];self.parts=[];self.h1=[];self.a=None;self.h=None;self.skip=None
-        self.feed(body.decode('utf-8-sig','replace'))
+        self.feed(self.raw)
 
     def handle_starttag(self,t,attrs):
         attrs=dict(attrs)
@@ -200,6 +201,21 @@ def official_date(page):
     return None
 
 
+def eu_publication_date(page,url):
+    dates=re.findall(r'<dt[^>]*>\s*Publication date\s*</dt>\s*<dd[^>]*>\s*<div[^>]*>\s*('+DAY+r')',page.raw,re.I)
+    if len(dates)!=1:return None
+    recorded=[]
+    for block in re.findall(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',page.raw,re.I|re.S):
+        try:
+            item=json.loads(block)
+        except (ValueError,TypeError):
+            continue
+        if isinstance(item,dict) and item.get('@type')=='NewsArticle' and item.get('url') in (url.removesuffix('_en'),url):
+            stamp=published(item.get('datePublished'))
+            if stamp and stamp[:10]==published(dates[0]):recorded.append(stamp)
+    return recorded[0] if len(set(recorded))==1 else None
+
+
 def get_links(body,adapter):
     if adapter!='feed':
         return [dict(url=url,title=title,hint=None) for url,title in Page(body).links]
@@ -230,7 +246,7 @@ def family_slug(url):
 def gate(source,page,url,day,parent=None):
     """Return a verified projection or a specific reason to hold. No paid translation."""
     title=clean(page.title)
-    first=official_date(page)
+    first=eu_publication_date(page,url) if source['id']=='eu-trade' else official_date(page)
     if not title or not first:return None,'missing-title-or-official-publication-date'
     age=(day-date.fromisoformat(first[:10])).days
     if not 0<=age<14:return None,'outside-window'
@@ -238,6 +254,15 @@ def gate(source,page,url,day,parent=None):
     key=None;family=parent
     if source.get('rights')=='reference-only':
         hint='leader' if source['id']=='xinhua-leaders' else 'business'
+        if source['id']=='eu-trade':
+            candidate_hints=indicators(title+' '+page.text[:3000])
+            legal_links=[u for u,label in page.links if urlsplit(u).netloc=='eur-lex.europa.eu' and
+                         'definitive' in label.casefold()]
+            if legal_links and re.search(r'countervailing dut',page.text,re.I):
+                return {'originalTitle':title,'source':url,'published':first,'category':'alert',
+                        'evidenceLinks':legal_links,'analysis':candidate_hints},'operative-law-needs-independent-verification'
+            if re.search(r'proposal|proposes|consultation',title,re.I):
+                hint='policy'
         return {'originalTitle':title,'source':url,'published':first,'category':hint},'source-rights-or-bilingual-review'
     if not source.get('license'):
         return None,'source-licensing-evidence-missing'
@@ -357,6 +382,7 @@ class Harvest:
             if hint and (self.day-date.fromisoformat(hint[:10])).days>=14:continue
             if source['id']=='uk-tariff' and not re.search(r'Tariff notice \d{1,3}',title,re.I):continue
             if source['id']=='ons' and ('time series' in title.lower() or not re.search(r'UK trade|monthly estimate|price inflation|labour market',title,re.I)):continue
+            if source['id']=='mofcom' and not re.search(r'/art/20\d{2}/',urlsplit(url).path):continue
             if source['id']=='uk-remedies' and ('(expired)' in title.lower() or not re.search('trade remedies notice',title,re.I)):continue
             if source['id']=='xinhua-leaders' and not re.search(r'/20\d{6}/[^/]+/[^/]+\.html$',urlsplit(url).path):continue
             if source['id'] in {'fcdo','dbt'} and not re.search(r'WTO|trade|investment|visit|cooperation|tariff|export',title,re.I):continue
@@ -378,7 +404,7 @@ class Harvest:
                     raise ReadError('required index structure not recognized')
                 links=self.add_links(source,base,raw_links)
                 status['discovered']=len(links)
-                cap=4 if source['required'] else 1
+                cap=4 if source['required'] else (3 if name=='eu-trade' else 1)
                 if name=='uk-remedies':cap=2
                 for url,label in links[:cap]:
                     try:
@@ -424,12 +450,14 @@ class Harvest:
         row,result=gate(source,page,final,self.day,parent)
         if result=='eligible' and identity_title(label)!=identity_title(page.title):
             row,result=None,'index-and-original-title-mismatch'
-        self.decision(source,final,label,result,originalTitle=page.title,published=official_date(page),**indicators(page.title))
+        verified_date=eu_publication_date(page,final) if source['id']=='eu-trade' else official_date(page)
+        self.decision(source,final,label,result,originalTitle=page.title,published=verified_date,**indicators(page.title))
         if result=='eligible':
             self.rows.append(row)
         elif result not in {'outside-window','associated-data-set','expired-not-current-alert'}:
             self.pending.append(dict(url=final,sourceId=source['id'],originalTitle=page.title,
-                published=official_date(page),reason=result,**indicators(page.title)))
+                published=verified_date,reason=result,**indicators(page.title),
+                category=(row or {}).get('category'),evidenceLinks=(row or {}).get('evidenceLinks',[])))
         self.verified[url]={'row':row if result=='eligible' else None,'expiresDay':self.day.isoformat(),
                             'case':label,'sourceId':source['id']}
 

@@ -48,6 +48,23 @@
     "scope": "UK"
   },
   {
+    "id": "eu-trade",
+    "label": [
+      "欧盟委员会贸易与经济安全总司",
+      "European Commission, DG Trade and Economic Security"
+    ],
+    "host": "policy.trade.ec.europa.eu",
+    "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+    "adapter": "feed",
+    "paths": [
+      "/news/"
+    ],
+    "license": "https://commission.europa.eu/legal-notice_en",
+    "required": false,
+    "scope": "欧盟",
+    "rights": "reference-only"
+  },
+  {
     "id": "fcdo",
     "label": [
       "英国外交、联邦及发展事务部",
@@ -164,6 +181,22 @@
     ],
     "required": false,
     "scope": "东南亚",
+    "rights": "reference-only"
+  },
+  {
+    "id": "mofcom",
+    "label": [
+      "中国商务部",
+      "Ministry of Commerce of the People’s Republic of China"
+    ],
+    "host": "english.mofcom.gov.cn",
+    "index": "https://english.mofcom.gov.cn/News/index.html",
+    "adapter": "html",
+    "paths": [
+      "/News/"
+    ],
+    "required": false,
+    "scope": "中国／全球",
     "rights": "reference-only"
   }
 ]

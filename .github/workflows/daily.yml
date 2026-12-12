@@ -1,7 +1,18 @@
 name: Isolated daily news and alerts
-run-name: Cloud lab · ${{ github.event_name }} · ${{ github.event.schedule || 'manual' }} · ${{ github.run_id }}
+run-name: Cloud lab · ${{ github.event_name }} · ${{ github.event.schedule || inputs.mode || 'manual' }} / ${{ inputs.planned_date || '-' }} · ${{ github.run_id }}
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [manual, cloudflare-cron]
+        default: manual
+      planned_date:
+        type: string
+      scheduled_at:
+        type: string
+      ticket:
+        type: string
   schedule:
     # Beijing 11:17 primary, 11:47 recovery. The second slot skips after a verified success.
     - cron: '17 3 * * *'
@@ -39,6 +50,7 @@ jobs:
         id: trial
         env:
           GH_TOKEN: ${{ github.token }}
+          NEIGHKNOW_RECOVERY_HMAC: ${{ secrets.NEIGHKNOW_RECOVERY_HMAC }}
         run: |
           export NEIGHKNOW_RUN_CREATED="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
           python3 lab.py collect --store state --output out

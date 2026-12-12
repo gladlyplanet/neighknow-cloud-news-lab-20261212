@@ -2,6 +2,8 @@
 import argparse
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from hmac import compare_digest, new as hmac_new
+import re
 from html import escape
 import json
 import os
@@ -59,6 +61,13 @@ def plan(event,cron,at,last_complete,case_started=None):
         if last_complete and last_complete>=planned:
             return None,'day-already-published'
         return dict(mode='daily',day=planned,slot=scheduled.isoformat()),'ready'
+    if event=='cloudflare-cron':
+        planned=(case_started or at).astimezone(BJ).date().isoformat()
+        if planned!=today:
+            return None,'cross-day-late-recovery'
+        if last_complete and last_complete>=planned:
+            return None,'day-already-published'
+        return dict(mode='daily',day=planned,slot=(case_started or at).isoformat()),'ready'
     if event in ('workflow_dispatch','local'):
         return dict(mode='manual',day=today,slot=None),'ready'
     return None,'unauthorised-trigger'
@@ -166,7 +175,30 @@ def event_info():
     if os.getenv('GITHUB_REPOSITORY')!=REPOSITORY:
         raise ValueError('workflow is authorised only in the isolated repository')
     payload=load(Path(os.environ['GITHUB_EVENT_PATH']),{})
-    return os.environ['GITHUB_EVENT_NAME'],payload.get('schedule'),os.environ.get('GITHUB_SHA'),os.environ['GITHUB_RUN_ID'],os.environ['GITHUB_SERVER_URL']+'/'+REPOSITORY+'/actions/runs/'+os.environ['GITHUB_RUN_ID']
+    event=os.environ['GITHUB_EVENT_NAME']
+    marker=payload.get('schedule')
+    if event=='workflow_dispatch' and payload.get('inputs',{}).get('mode')=='cloudflare-cron':
+        marker=authenticate_recovery(payload['inputs'],os.environ.get('NEIGHKNOW_RECOVERY_HMAC',''))
+        event='cloudflare-cron'
+    return event,marker,os.environ.get('GITHUB_SHA'),os.environ['GITHUB_RUN_ID'],os.environ['GITHUB_SERVER_URL']+'/'+REPOSITORY+'/actions/runs/'+os.environ['GITHUB_RUN_ID']
+
+
+def authenticate_recovery(inputs,secret,now=None):
+    now=now or datetime.now(timezone.utc)
+    seconds=inputs.get('scheduled_at','')
+    day=inputs.get('planned_date','')
+    ticket=inputs.get('ticket','')
+    if not re.fullmatch(r'[a-f0-9]{64}',secret) or not re.fullmatch(r'[0-9]{10}',seconds):
+        raise ValueError('missing or invalid isolated recovery proof')
+    when=datetime.fromtimestamp(int(seconds),timezone.utc)
+    if when.hour!=4 or when.minute!=17 or when.astimezone(BJ).date().isoformat()!=day:
+        raise ValueError('invalid recovery slot')
+    if not 0<=(now-when).total_seconds()<=3600 or now.astimezone(BJ).date().isoformat()!=day:
+        raise ValueError('recovery proof expired or outside the Beijing day')
+    proof=hmac_new(secret.encode(),f'{REPOSITORY}\n{day}\n{seconds}'.encode(),'sha256').hexdigest()
+    if not compare_digest(proof,ticket):
+        raise ValueError('recovery proof mismatch')
+    return when.isoformat()
 
 
 def inspect(args,network=None,at=None):
@@ -174,11 +206,18 @@ def inspect(args,network=None,at=None):
     now=at or datetime.now(timezone.utc)
     daily=load(args.store/'latest.json')
     last=daily['meta']['day'] if daily else None
-    scheduled_creation=os.getenv('NEIGHKNOW_RUN_CREATED') if event=='schedule' else None
+    scheduled_creation=os.getenv('NEIGHKNOW_RUN_CREATED') if event=='schedule' else cron if event=='cloudflare-cron' else None
     case_started=datetime.fromisoformat(scheduled_creation.replace('Z','+00:00')) if scheduled_creation else None
     intent,why=plan(event,cron,now,last,case_started)
     args.output.mkdir(parents=True,exist_ok=True)
-    run=dict(event=event,cron=cron,commit=commit,runId=run_id,runUrl=run_url,started=now.isoformat(),githubCreated=scheduled_creation,plan=intent,reason=why)
+    run=dict(event=event,githubEvent=os.getenv('GITHUB_EVENT_NAME',event),cron=cron,commit=commit,runId=run_id,runUrl=run_url,started=now.isoformat(),githubCreated=scheduled_creation,plan=intent,reason=why)
+    if intent and event=='cloudflare-cron':
+        claim=args.store/'recovery-attempts'/(intent['day']+'.json')
+        if claim.exists():
+            intent=None
+            run.update(reason='recovery-already-attempted',plan=None)
+        else:
+            put(claim,{'day':intent['day'],'slot':intent['slot'],'runId':run_id})
     if not intent:
         put(args.output/'run.json',run)
         return 'skip'
