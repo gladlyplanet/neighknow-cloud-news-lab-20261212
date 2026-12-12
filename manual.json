@@ -1,8 +1,13 @@
 {
   "added": [
     "url-940925e849b490b59085",
+    "url-7c66db4b83beaf83ccae",
     "ons-trade-in-goods-and-services-2026-10",
     "ons-monthly-gdp-estimate-2026-10",
+    "url-05eff0c57b556f758f3f",
+    "url-aa263f45fa3e2c8ced34",
+    "url-49ee845a5e89794b69e2",
+    "url-52d8daf6c0b4af030239",
     "govuk-doc-2026-34",
     "govuk-tariff-notice-2026-12",
     "govuk-tariff-notice-2026-11",
@@ -12,10 +17,11 @@
   "items": [
     {
       "category": "diplomat",
+      "dateEvidence": "official-original",
       "effective": null,
       "family": null,
-      "firstFound": "2026-12-12T11:49:11.534273+00:00",
-      "found": "2026-12-12T11:49:11.534273+00:00",
+      "firstFound": "2026-12-12T15:58:31.854820+00:00",
+      "found": "2026-12-12T15:58:31.854820+00:00",
       "id": "url-940925e849b490b59085",
       "index": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
       "issueStage": "announced",
@@ -23,6 +29,7 @@
         "英国外交、联邦及发展事务部",
         "Foreign, Commonwealth & Development Office"
       ],
+      "kind": "release",
       "lifecycle": "announced",
       "notice": null,
       "originalTitle": "The European Union's WTO Trade Policy Review: UK Statement - December 2026",
@@ -45,10 +52,46 @@
     },
     {
       "category": "business",
+      "dateEvidence": "official-feed-and-original",
       "effective": null,
       "family": null,
-      "firstFound": "2026-12-12T11:49:06.624176+00:00",
-      "found": "2026-12-12T11:49:06.624176+00:00",
+      "firstFound": "2026-12-12T15:58:12.525859+00:00",
+      "found": "2026-12-12T15:58:12.525859+00:00",
+      "id": "url-7c66db4b83beaf83ccae",
+      "index": "https://www.ssb.no/en/rss/",
+      "issueStage": "announced",
+      "issuer": [
+        "挪威统计局",
+        "Statistics Norway"
+      ],
+      "kind": "updating-statistical-series",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Building statistics",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-11T08:00:00+01:00",
+      "region": "Norway",
+      "revisions": [],
+      "source": "https://www.ssb.no/en/bygg-bolig-og-eiendom/bygg-og-anlegg/statistikk/byggeareal",
+      "sourceId": "ssb-statistics",
+      "summary": [
+        "挪威统计局于 2026-12-11 更新建筑统计，统计口径及数据见原文。",
+        "Statistics Norway updated its building statistics on 2026-12-11. See the official release for the series and definitions."
+      ],
+      "terms": "https://www.ssb.no/en/diverse/lisens",
+      "title": [
+        "挪威统计局更新建筑统计",
+        "Building statistics"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T15:58:01.936860+00:00",
+      "found": "2026-12-12T15:58:01.936860+00:00",
       "id": "ons-trade-in-goods-and-services-2026-10",
       "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
       "issueStage": "announced",
@@ -56,6 +99,7 @@
         "英国国家统计局",
         "Office for National Statistics"
       ],
+      "kind": "release",
       "lifecycle": "announced",
       "notice": null,
       "originalTitle": "UK trade: October 2026",
@@ -78,10 +122,11 @@
     },
     {
       "category": "business",
+      "dateEvidence": "official-feed-and-original",
       "effective": null,
       "family": null,
-      "firstFound": "2026-12-12T11:49:06.671130+00:00",
-      "found": "2026-12-12T11:49:06.671130+00:00",
+      "firstFound": "2026-12-12T15:58:02.005867+00:00",
+      "found": "2026-12-12T15:58:02.005867+00:00",
       "id": "ons-monthly-gdp-estimate-2026-10",
       "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
       "issueStage": "announced",
@@ -89,6 +134,7 @@
         "英国国家统计局",
         "Office for National Statistics"
       ],
+      "kind": "release",
       "lifecycle": "announced",
       "notice": null,
       "originalTitle": "GDP monthly estimate, UK: October 2026",
@@ -110,11 +156,152 @@
       ]
     },
     {
-      "category": "alert",
+      "category": "business",
+      "dateEvidence": "official-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T15:58:27.291279+00:00",
+      "found": "2026-12-12T15:58:27.291279+00:00",
+      "id": "url-aa263f45fa3e2c8ced34",
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "issueStage": "announced",
+      "issuer": [
+        "中国国家统计局",
+        "National Bureau of Statistics of China"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Industrial Producer Price Indexes in November 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-10T09:30:00+08:00",
+      "region": "China",
+      "revisions": [],
+      "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html",
+      "sourceId": "nbs-statistics",
+      "summary": [
+        "国家统计局发布中国2026年11月工业生产者价格指数，数据和口径见官方原文。",
+        "The National Bureau of Statistics of China released industrial producer price indexes for November 2026. See the official release for the figures and definitions."
+      ],
+      "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+      "title": [
+        "中国国家统计局发布2026年11月工业生产者价格指数",
+        "Industrial Producer Price Indexes in November 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T15:58:25.935384+00:00",
+      "found": "2026-12-12T15:58:25.935384+00:00",
+      "id": "url-05eff0c57b556f758f3f",
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "issueStage": "announced",
+      "issuer": [
+        "中国国家统计局",
+        "National Bureau of Statistics of China"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Consumer Price Index in November 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-10T09:30:00+08:00",
+      "region": "China",
+      "revisions": [],
+      "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
+      "sourceId": "nbs-statistics",
+      "summary": [
+        "国家统计局发布中国2026年11月居民消费价格指数，数据和口径见官方原文。",
+        "The National Bureau of Statistics of China released consumer price index for November 2026. See the official release for the figures and definitions."
+      ],
+      "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+      "title": [
+        "中国国家统计局发布2026年11月居民消费价格指数",
+        "Consumer Price Index in November 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T15:58:13.968106+00:00",
+      "found": "2026-12-12T15:58:13.968106+00:00",
+      "id": "url-49ee845a5e89794b69e2",
+      "index": "https://www.ssb.no/en/rss/",
+      "issueStage": "announced",
+      "issuer": [
+        "挪威统计局",
+        "Statistics Norway"
+      ],
+      "kind": "updating-statistical-series",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Consumer price index",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-10T08:00:00+01:00",
+      "region": "Norway",
+      "revisions": [],
+      "source": "https://www.ssb.no/en/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen",
+      "sourceId": "ssb-statistics",
+      "summary": [
+        "挪威统计局于 2026-12-10 更新居民消费价格指数，统计口径及数据见原文。",
+        "Statistics Norway updated its consumer price index on 2026-12-10. See the official release for the series and definitions."
+      ],
+      "terms": "https://www.ssb.no/en/diverse/lisens",
+      "title": [
+        "挪威统计局更新居民消费价格指数",
+        "Consumer price index"
+      ]
+    },
+    {
+      "category": "policy",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T15:58:09.366889+00:00",
+      "found": "2026-12-12T15:58:09.366889+00:00",
+      "id": "url-52d8daf6c0b4af030239",
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "issueStage": "announced",
+      "issuer": [
+        "欧盟委员会贸易与经济安全总司",
+        "European Commission, DG Trade and Economic Security"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "WTO examines EU trade policy and practices",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-08T14:07:43+01:00",
+      "region": "欧盟",
+      "revisions": [],
+      "source": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en",
+      "sourceId": "eu-trade",
+      "summary": [
+        "欧盟委员会发布了世贸组织审议欧盟贸易政策及做法的消息。具体讨论议题见官方原文。",
+        "The European Commission reported on the WTO review of the EU’s trade policy and practices. See the official article for the topics discussed."
+      ],
+      "terms": "https://commission.europa.eu/legal-notice_en",
+      "title": [
+        "世贸组织审议欧盟贸易政策与做法",
+        "WTO examines EU trade policy and practices"
+      ]
+    },
+    {
+      "category": "policy",
+      "dateEvidence": "official-original",
       "effective": "2026-12-04",
       "family": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping",
-      "firstFound": "2026-12-12T11:49:09.816465+00:00",
-      "found": "2026-12-12T11:49:09.816465+00:00",
+      "firstFound": "2026-12-12T15:58:07.399252+00:00",
+      "found": "2026-12-12T15:58:07.399252+00:00",
       "id": "govuk-doc-2026-34",
       "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
       "issueStage": "registration",
@@ -122,6 +309,7 @@
         "英国商业与贸易部",
         "Department for Business and Trade"
       ],
+      "kind": "release",
       "lifecycle": "registration",
       "notice": "2026/34",
       "originalTitle": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
@@ -149,10 +337,11 @@
     },
     {
       "category": "policy",
+      "dateEvidence": "official-original",
       "effective": null,
       "family": null,
-      "firstFound": "2026-12-12T11:49:07.451425+00:00",
-      "found": "2026-12-12T11:49:07.451425+00:00",
+      "firstFound": "2026-12-12T15:58:03.631013+00:00",
+      "found": "2026-12-12T15:58:03.631013+00:00",
       "id": "govuk-tariff-notice-2026-12",
       "index": "https://www.gov.uk/government/collections/tariff-notices",
       "issueStage": "announced",
@@ -160,6 +349,7 @@
         "英国税务海关总署",
         "HM Revenue & Customs"
       ],
+      "kind": "release",
       "lifecycle": "announced",
       "notice": null,
       "originalTitle": "Doors and their frames and thresholds (Tariff notice 12)",
@@ -182,10 +372,11 @@
     },
     {
       "category": "policy",
+      "dateEvidence": "official-original",
       "effective": null,
       "family": null,
-      "firstFound": "2026-12-12T11:49:07.665652+00:00",
-      "found": "2026-12-12T11:49:07.665652+00:00",
+      "firstFound": "2026-12-12T15:58:04.327927+00:00",
+      "found": "2026-12-12T15:58:04.327927+00:00",
       "id": "govuk-tariff-notice-2026-11",
       "index": "https://www.gov.uk/government/collections/tariff-notices",
       "issueStage": "announced",
@@ -193,6 +384,7 @@
         "英国税务海关总署",
         "HM Revenue & Customs"
       ],
+      "kind": "release",
       "lifecycle": "announced",
       "notice": null,
       "originalTitle": "Gnomes of textile (Tariff notice 11)",
@@ -215,10 +407,11 @@
     },
     {
       "category": "policy",
+      "dateEvidence": "official-original",
       "effective": null,
       "family": null,
-      "firstFound": "2026-12-12T11:49:08.630290+00:00",
-      "found": "2026-12-12T11:49:08.630290+00:00",
+      "firstFound": "2026-12-12T15:58:04.562780+00:00",
+      "found": "2026-12-12T15:58:04.562780+00:00",
       "id": "govuk-tariff-notice-2026-10",
       "index": "https://www.gov.uk/government/collections/tariff-notices",
       "issueStage": "announced",
@@ -226,6 +419,7 @@
         "英国税务海关总署",
         "HM Revenue & Customs"
       ],
+      "kind": "release",
       "lifecycle": "announced",
       "notice": null,
       "originalTitle": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
@@ -248,15 +442,23 @@
     }
   ],
   "meta": {
-    "bytes": 2018482,
-    "commit": "d54feb9839b460a83964573e916bcab9aabd47c2",
+    "bytes": 3073756,
+    "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+    "coverageComplete": true,
+    "coverageGaps": [
+      "ghana",
+      "kenya",
+      "mofcom",
+      "norway",
+      "singapore"
+    ],
     "cron": null,
     "day": "2026-12-12",
     "event": "workflow_dispatch",
-    "finished": "2026-12-12T11:49:25.097676+00:00",
+    "finished": "2026-12-12T15:58:49.503289+00:00",
     "githubCreated": null,
     "githubEvent": "workflow_dispatch",
-    "independentlyVerified": 7,
+    "independentlyVerified": 12,
     "latestPublished": "2026-12-11",
     "missingRequired": [],
     "mode": "manual",
@@ -268,23 +470,28 @@
     },
     "policyRequests": 11,
     "reason": "ready",
-    "requests": 32,
-    "runId": "48970614358",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48970614358",
+    "requests": 44,
+    "runId": "48994570510",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48994570510",
     "slot": null,
-    "started": "2026-12-12T11:49:06.101423+00:00",
+    "started": "2026-12-12T15:58:01.147602+00:00",
     "state": "complete"
   },
   "receipt": {
+    "bilingualChecks": [
+      "zh-CN",
+      "en"
+    ],
+    "coverageComplete": true,
     "cron": null,
     "day": "2026-12-12",
     "event": "workflow_dispatch",
-    "hash": "9c5c1cf7f282ab9d055bf9e3e5c3c8159d7dcf7b81c52f9fbf9e95ee01cde392",
+    "hash": "43abed00e671e1b405184b01b00b6f9b6aacd9a1ceade7f2a73913c174d14d99",
     "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
     "manifest": "manual/manifest.json",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48970614358",
-    "verified": "2026-12-12T11:49:35.573402+00:00",
-    "verifiedRunId": "48970614358"
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48994570510",
+    "verified": "2026-12-12T15:58:59.127782+00:00",
+    "verifiedRunId": "48994570510"
   },
   "revised": []
 }
