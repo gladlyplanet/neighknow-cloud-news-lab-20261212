@@ -11,14 +11,13 @@ from pathlib import Path
 import shutil
 import sys
 from urllib.parse import urljoin
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from collect import BJ, CATEGORIES, COUNTRIES, STATES, Harvest, Network, combine, isotime
 
-PRIMARY='17 3 * * *'
-RECOVERY='47 3 * * *'
-EXTRA_TODAY='8 5 12 12 *'
-EXTRA_DAY='2026-12-12'
+PRIMARY='17 11 * * *'
+RECOVERY='47 11 * * *'
 REPOSITORY='gladlyplanet/neighknow-cloud-news-lab-20261212'
 BASE='https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/'
 FORMATS=('zh-CN','en')
@@ -47,15 +46,13 @@ def plan(event,cron,at,last_complete,case_started=None):
     scheduled=None
     today=now.date().isoformat()
     if event=='schedule':
-        if cron not in (PRIMARY,RECOVERY,EXTRA_TODAY):
+        if cron not in (PRIMARY,RECOVERY):
             return None,'unknown-schedule'
         minute,hour,*_=cron.split(' ')
-        ref=(case_started or at).astimezone(timezone.utc)
+        ref=(case_started or at).astimezone(BJ)
         scheduled=ref.replace(hour=int(hour),minute=int(minute),second=0,microsecond=0)
         if scheduled>ref:scheduled-=timedelta(days=1)
         planned=scheduled.astimezone(BJ).date().isoformat()
-        if cron==EXTRA_TODAY and planned!=EXTRA_DAY:
-            return None,'outside-one-off-recovery-date'
         if planned!=today:
             return None,'cross-day-late-schedule'
         if last_complete and last_complete>=planned:
@@ -93,27 +90,34 @@ def page(snapshot,locale,manual=False):
     status=t('检查完成，本轮没有符合条件的新增','Checks completed; no eligible new events.') if count==0 else t(f'检查完成，新增 {count} 条',f'Checks completed; {count} new items.')
     if meta.get('state')!='complete':
         status=t('检查未完成，不能判断是否有新增预警。','The check is incomplete; a lack of new alerts cannot be established.')
+    coverage=meta.get('coverageGaps',[])
+    supplementary=t('补充来源有未完成或待确认项。','Some supplementary sources could not be fully checked.') if coverage else ''
     attrs=[
       (t('最近检查完成','Last completed check'),fmt(meta.get('finished'),en)),
       (t('取样时间','Collection started'),fmt(meta.get('started'),en)),
       (t('最近新增原文日期','Latest new source date'),fmt(meta.get('latestPublished'),en)),
       (t('执行类别','Run type'),t('人工云端运行','Cloud manual run') if manual else t('云端每日定时','Cloud daily schedule')),
-      (t('证据状态','Check state'),status)
+      (t('证据状态','Check state'),status),
+      (t('补充覆盖','Supplementary coverage'),supplementary)
     ]
+    regions={'UK':['英国','United Kingdom'],'Norway':['挪威','Norway'],
+             'China':['中国','China'],'欧盟':['欧盟','European Union'],'Uganda':['乌干达','Uganda'],
+             '全球／英国':['全球／英国','Global / UK']}
     def link(r):
-        return '<a href="'+escape(r['source'],quote=True)+'" rel="noreferrer">'+t('查看官方原文','Official original')+'</a>'
+        label=t('国家统计局网站 · www.stats.gov.cn','National Bureau of Statistics website · www.stats.gov.cn') if r['sourceId']=='nbs-statistics' else t('查看官方原文','Official original')
+        return '<a href="'+escape(r['source'],quote=True)+'" rel="noreferrer">'+label+'</a>'
     def article(r):
-        info=' · '.join([t('来源日期 ','Publication ')+r['published'][:10],r['issuer'][int(en)], {'英国':'United Kingdom','全球／英国':'Global / UK','英国／全球':'UK / Global'}.get(r['region'],r['region']) if en else {'UK':'英国'}.get(r['region'],r['region']),STATES[r['lifecycle']][int(en)]])
+        info=' · '.join([t('来源日期 ','Publication ')+r['published'][:10],r['issuer'][int(en)], regions.get(r['region'],[r['region'],r['region']])[int(en)],STATES[r['lifecycle']][int(en)]])
         scope=[]
         if r.get('productOriginal'):
             scope.append(t('公告品名 ','Product in notice ')+r['productOriginal'])
         if r.get('origins'):
             scope.append(t('原产地 ','Origins ')+', '.join(r['origins']) if en else '原产地 '+'、'.join(COUNTRIES[x] for x in r['origins']))
-        if r['category']=='alert':
+        if r.get('effective'):
             scope.append(t('生效时间 ','Commencement ')+fmt(r.get('effective'),en))
         title=r['title'][int(en)]
         original='<p class="original">'+escape(r['originalTitle'])+'</p>' if title!=r['originalTitle'] else ''
-        return ('<article><h3>'+escape(title)+'</h3>'+original+
+        return ('<article data-record="'+escape(r['id'],quote=True)+'"><h3>'+escape(title)+'</h3>'+original+
          '<p class="time">'+escape(info)+'</p><p>'+escape(r['summary'][int(en)])+'</p>'+
          ('<p>'+escape(' · '.join(scope))+'</p>' if scope else '')+link(r)+'</article>')
     pieces=''.join('<section><h2>'+CATEGORIES[area][int(en)]+'</h2>'+(''.join(article(r) for r in data if r['category']==area) or
@@ -127,7 +131,7 @@ def page(snapshot,locale,manual=False):
       'p,h3,div{overflow-wrap:anywhere}h3{margin:.1em 0 .6em}.original,.time{color:#466059;font-size:.92em}'
       'a{color:#0d6048}.meta{padding:14px 18px;border-radius:8px;background:#e7ecdf}.meta div{margin:4px 0}'
       '</style><main><a href="'+opposite+'.html">'+t('English','中文')+'</a><h1>'+label+'</h1><div class=meta>'+
-      ''.join('<div><strong>'+escape(k)+'</strong>　'+escape(v)+'</div>' for k,v in attrs)+'</div>'+pieces+'</main></html>')
+      ''.join('<div><strong>'+escape(k)+'</strong>　'+escape(v)+'</div>' for k,v in attrs if v)+'</div>'+pieces+'</main></html>')
 
 
 def site(snapshot,site_root,store):
@@ -155,7 +159,14 @@ def site(snapshot,site_root,store):
             for locale in FORMATS:(site_root/(locale+'.html')).write_text(page(current,locale),encoding='utf-8')
             put(site_root/'manifest.json',{'sha256':digest(current),'mode':'daily','day':current['meta']['day'],'count':len(current['items'])})
         else:
-            for locale in FORMATS:(site_root/(locale+'.html')).write_text(page(snapshot,locale,True),encoding='utf-8')
+            for locale in FORMATS:
+                en=locale=='en'
+                notice='Awaiting the first verified scheduled update.' if en else '等待首个已验证的云端定时更新。'
+                manual_link='Open the separate manual test' if en else '查看单独的手动测试'
+                (site_root/(locale+'.html')).write_text(
+                    f'<!doctype html><html lang="{locale}"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
+                    f'<title>NeighKnow Cloud Lab</title><main><h1>{notice}</h1><p><a href="manual/{locale}.html">{manual_link}</a></p></main></html>',
+                    encoding='utf-8')
     else:
         put(site_root/'snapshot.json',snapshot)
         put(site_root/'manifest.json',manifests)
@@ -208,22 +219,39 @@ def inspect(args,network=None,at=None):
     last=daily['meta']['day'] if daily else None
     scheduled_creation=os.getenv('NEIGHKNOW_RUN_CREATED') if event=='schedule' else cron if event=='cloudflare-cron' else None
     case_started=datetime.fromisoformat(scheduled_creation.replace('Z','+00:00')) if scheduled_creation else None
-    intent,why=plan(event,cron,now,last,case_started)
+    repair=None
+    today=now.astimezone(BJ).date().isoformat()
+    if daily and last==today and event in ('schedule','cloudflare-cron'):
+        expected=daily.get('receipt',{}).get('hash')
+        candidate={k:v for k,v in daily.items() if k!='receipt'}
+        if expected != digest(candidate):
+            raise ValueError('existing ledger content conflicts with its receipt')
+        try:
+            published=live_manifest(False,run_id)
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            published={}
+        if published.get('sha256')!=expected:
+            repair=candidate
+    intent,why=plan(event,cron,now,None if repair else last,case_started)
     args.output.mkdir(parents=True,exist_ok=True)
     run=dict(event=event,githubEvent=os.getenv('GITHUB_EVENT_NAME',event),cron=cron,commit=commit,runId=run_id,runUrl=run_url,started=now.isoformat(),githubCreated=scheduled_creation,plan=intent,reason=why)
     if intent and event=='cloudflare-cron':
         claim=args.store/'recovery-attempts'/(intent['day']+'.json')
-        if claim.exists():
+        previous_claim=load(claim,{})
+        attempts=previous_claim.get('runs',[previous_claim['runId']] if 'runId' in previous_claim else [])
+        if run_id in attempts or len(attempts)>=2:
             intent=None
-            run.update(reason='recovery-already-attempted',plan=None)
+            run.update(reason='recovery-attempt-limit',plan=None)
         else:
-            put(claim,{'day':intent['day'],'slot':intent['slot'],'runId':run_id})
+            put(claim,{'day':intent['day'],'slot':intent['slot'],'runs':[*attempts,run_id]})
     if not intent:
         put(args.output/'run.json',run)
         return 'skip'
     key=intent['day'] if intent['mode']=='daily' else 'manual'
     stage_file=args.store/'staging'/(key+'.json')
-    previous=load(stage_file)
+    previous={'snapshot':repair} if repair else load(stage_file)
     if intent['mode']=='daily' and previous and previous.get('snapshot'):
         snapshot=previous['snapshot']
         if snapshot['meta']['day']!=intent['day']:
@@ -234,10 +262,12 @@ def inspect(args,network=None,at=None):
         fetcher=Harvest(net,now.astimezone(BJ).date(),previous)
         discovered=fetcher.collect()
         incomplete=[k for k,v in fetcher.source_state.items() if v['required'] and v['status']!='complete']
+        incomplete_coverage=sorted(name for name,state in fetcher.source_state.items()
+                                   if state['status']!='complete' or state.get('itemErrors',0))
         stats=dict(requests=net.count,policyRequests=getattr(net,'policy_count',0),bytes=net.size,requestsLog=net.log,sourceCoverage=fetcher.source_state,
-            decisions=fetcher.log,held=fetcher.pending,independentlyVerified=len(discovered),missingRequired=incomplete,finished=isotime(),paidApiCalls=0)
+            decisions=fetcher.log,held=fetcher.pending,independentlyVerified=len(discovered),missingRequired=incomplete,coverageGaps=incomplete_coverage,coverageComplete=not incomplete,finished=isotime(),paidApiCalls=0)
         put(args.output/'harvest.json',stats)
-        run.update({k:stats[k] for k in ('requests','policyRequests','bytes','independentlyVerified','missingRequired','finished','paidApiCalls')})
+        run.update({k:stats[k] for k in ('requests','policyRequests','bytes','independentlyVerified','missingRequired','coverageGaps','coverageComplete','finished','paidApiCalls')})
         if incomplete:
             put(stage_file,dict(verified=fetcher.verified,blocked=incomplete,run=run))
             run['state']='incomplete'
@@ -289,21 +319,37 @@ def receipt(args):
         raise ValueError('workflow revision changed since the snapshot was prepared')
     manifest_path='manual/manifest.json' if manual else 'manifest.json'
     manifest=live_manifest(manual,run_id)
-    if manifest.get('sha256')!=digest(snapshot):
-        raise ValueError('live Pages data hash mismatch')
+    if (manifest.get('sha256')!=digest(snapshot) or manifest.get('day')!=snapshot['meta']['day']
+            or manifest.get('mode')!=snapshot['meta']['mode'] or manifest.get('count')!=len(snapshot['items'])):
+        raise ValueError('live Pages data hash or scope mismatch')
+    snapshot_path='manual/snapshot.json' if manual else 'snapshot.json'
+    public_snapshot=urljoin(BASE,snapshot_path)
+    with urlopen(Request(public_snapshot+'?check='+run_id,headers={'User-Agent':'NeighKnow Pages receipt'}),timeout=15) as res:
+        if digest(json.loads(res.read(750_000)))!=digest(snapshot):
+            raise ValueError('published snapshot differs from the verified candidate')
+    if not manual and (snapshot['meta'].get('coverageComplete') is not True or
+            datetime.now(BJ).date().isoformat()!=snapshot['meta']['day']):
+        raise ValueError('coverage incomplete or daily check crossed midnight')
     # Confirm both Pages assets are real and both language variants mention the accepted result.
     from html import unescape
     for locale in FORMATS:
         endpoint=urljoin(BASE,('manual/' if manual else '')+locale+'.html')
         with urlopen(Request(endpoint+'?check='+run_id,headers={'User-Agent':'NeighKnow Pages receipt'}),timeout=15) as res:
             raw=unescape(res.read(750_000).decode('utf-8'))
-        if '<html lang="'+locale+'"' not in raw or any(r['originalTitle'] not in raw for r in snapshot['items']):
+        i=int(locale=='en')
+        if '<html lang="'+locale+'"' not in raw or any(
+            f'data-record="{r["id"]}"' not in raw or r['title'][i] not in raw or r['summary'][i] not in raw
+            or r['source'] not in raw for r in snapshot['items']):
             raise ValueError('live bilingual contents mismatch')
     current=load(args.store/'latest.json')
-    if not manual and current and current['meta']['day']>=snapshot['meta']['day']:
-        raise ValueError('an equal or newer successful day already exists')
+    if not manual and current:
+        current_day=current['meta']['day']
+        new_day=snapshot['meta']['day']
+        if current_day>new_day or (current_day==new_day and current['receipt']['hash']!=digest(snapshot)):
+            raise ValueError('a newer or conflicting successful day already exists')
     proof=dict(verified=isotime(),hash=digest(snapshot),manifest=manifest_path,liveUrl=BASE,verifiedRunId=run_id,
-               runUrl=run['runUrl'],event=event,cron=run['cron'],day=snapshot['meta']['day'])
+               runUrl=run['runUrl'],event=event,cron=run['cron'],day=snapshot['meta']['day'],
+               bilingualChecks=list(FORMATS),coverageComplete=snapshot['meta'].get('coverageComplete',False))
     saved={**snapshot,'receipt':proof}
     if manual:
         put(args.store/'manual.json',saved)

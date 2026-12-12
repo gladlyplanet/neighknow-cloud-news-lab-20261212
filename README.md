@@ -8,4 +8,6 @@ The cloud manual workflow records a separate acceptance specimen and does not co
 
 Evidence is retained on the independent data branch; official archives are not connected.
 
-The December 12 technical trial uses an additional 13:08 Beijing recovery window after both normal slots had no schedule event as of 12:56. The date guard allows that slot to collect only on 2026-12-12.
+Daily coverage requires the listed UK sources, the European Commission trade index, the Statistics Norway RSS and National Bureau of Statistics of China releases. Other regional connectors are reported separately, including blocked or unverified coverage. Public previews show observed scope and do not assert a global all-clear.
+
+The daily receipt is valid only for a genuine schedule (or authenticated isolated backup), matching Beijing date, successful coverage and matching public snapshot plus both languages. Public manual specimens always stay separate.

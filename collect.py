@@ -225,7 +225,7 @@ def eu_publication_date(page,url):
     return recorded[0] if len(set(recorded))==1 else None
 
 
-def get_links(body,adapter):
+def get_links(body,adapter,allow_empty=False):
     if adapter!='feed':
         return [dict(url=url,title=title,hint=None) for url,title in Page(body).links]
     if re.search(rb'<!DOCTYPE|<!ENTITY',body,re.I):
@@ -234,7 +234,9 @@ def get_links(body,adapter):
     except ET.ParseError:raise ReadError('invalid XML') from None
     for node in root.iter():node.tag=node.tag.rsplit('}',1)[-1]
     entries=root.findall('entry') or root.findall('channel/item')
-    if not entries:raise ReadError('empty or unrecognised feed')
+    if not entries:
+        if allow_empty and root.tag=='rss' and root.find('channel') is not None:return []
+        raise ReadError('empty or unrecognised feed')
     result=[]
     for entry in entries:
         link=next((k.get('href') or k.text for k in entry.findall('link') if k.get('rel','alternate')=='alternate'),None)
@@ -252,10 +254,52 @@ def family_slug(url):
     return path.strip('/').split('/')[-1]
 
 
-def gate(source,page,url,day,parent=None):
+NORWAY_SERIES = {
+    'building statistics': '建筑统计',
+    'external trade in goods': '货物贸易统计',
+    'consumer price index': '居民消费价格指数',
+    'producer price index': '生产者价格指数',
+    'economic trends': '经济趋势统计',
+    'construction cost index for residential buildings': '住宅建设成本指数',
+    'national accounts non financial sector accounts': '国民账户（非金融部门）',
+}
+CHINA_SERIES = {
+    'consumer price index': '居民消费价格指数',
+    'industrial producer price indexes': '工业生产者价格指数',
+    'purchasing managers index': '采购经理指数',
+}
+NBS_SERIES = re.compile(r"(.+?) (?:in|for) "+MONTH,re.I)
+
+
+def source_publication_date(source,page,url,feed=None):
+    if source['id']=='eu-trade':
+        first=eu_publication_date(page,url)
+        return first if first and (not feed or first[:10]==feed[:10]) else None
+    if source['id']=='ssb-statistics':
+        dates={published(m) for m in re.findall(r'(?<!last )\bUpdated:\s*('+DAY+r')',page.text,re.I)}
+        return feed if feed and dates=={feed[:10]} else None
+    first=official_date(page)
+    if source['id']=='nbs-statistics':
+        path=re.search(r'/t(20\d{6})_',urlsplit(url).path)
+        if not path:
+            return None
+        year,month,day=path[1][:4],path[1][4:6],path[1][6:]
+        expected=f'{year}-{month}-{day}'
+        try:
+            declared=datetime.strptime(page.meta.get('pubdate',''),'%Y/%m/%d %H:%M').replace(tzinfo=BJ)
+        except ValueError:
+            return None
+        visible=declared.strftime('%Y-%m-%d %H:%M')
+        if visible[:10]==expected and visible in page.text[:1500]:
+            return declared.isoformat()
+        return None
+    return first
+
+
+def gate(source,page,url,day,parent=None,feed=None):
     """Return a verified projection or a specific reason to hold. No paid translation."""
     title=clean(page.title)
-    first=eu_publication_date(page,url) if source['id']=='eu-trade' else official_date(page)
+    first=source_publication_date(source,page,url,feed)
     if not title or not first:return None,'missing-title-or-official-publication-date'
     age=(day-date.fromisoformat(first[:10])).days
     if not 0<=age<14:return None,'outside-window'
@@ -263,15 +307,6 @@ def gate(source,page,url,day,parent=None):
     key=None;family=parent
     if source.get('rights')=='reference-only':
         hint='leader' if source['id']=='xinhua-leaders' else 'business'
-        if source['id']=='eu-trade':
-            candidate_hints=indicators(title+' '+page.text[:3000])
-            legal_links=[u for u,label in page.links if urlsplit(u).netloc=='eur-lex.europa.eu' and
-                         'definitive' in label.casefold()]
-            if legal_links and re.search(r'countervailing dut',page.text,re.I):
-                return {'originalTitle':title,'source':url,'published':first,'category':'alert',
-                        'evidenceLinks':legal_links,'analysis':candidate_hints},'operative-law-needs-independent-verification'
-            if re.search(r'proposal|proposes|consultation',title,re.I):
-                hint='policy'
         return {'originalTitle':title,'source':url,'published':first,'category':hint},'source-rights-or-bilingual-review'
     if not source.get('license'):
         return None,'source-licensing-evidence-missing'
@@ -320,10 +355,39 @@ def gate(source,page,url,day,parent=None):
         if not effective:return None,'registration-commencement-unverified'
         origins='、'.join(COUNTRIES[c] for c in countries)
         zh=f'英国公布对原产于{origins}的特定商品的进口登记安排（{doc[0]}）'
-        category='alert';lifecycle='registration'
+        category='policy';lifecycle='registration'
         summary=[f'公告所列商品登记自 {effective} 起适用，原产地为{origins}。登记公告未设定最终反倾销税。调查结案后的状态需另查。',
                  f'Registration from {effective} applies to the goods and origins specified in the notice. The notice does not set a definitive anti-dumping duty. Check later case status separately.']
         key=event_key(title,url,category,doc)
+    elif source['id']=='eu-trade':
+        legal_links=[u for u,label in page.links if urlsplit(u).netloc=='eur-lex.europa.eu' and 'definitive' in label.casefold()]
+        if legal_links and re.search(r'countervailing dut|anti-dumping dut',page.text,re.I):
+            return {'category':'alert','evidenceLinks':legal_links},'operative-law-needs-independent-verification'
+        if re.search(r'proposal|proposes|consultation',title,re.I):
+            return {'category':'policy'},'proposal-awaiting-bilingual-verification'
+        review=re.fullmatch(r'WTO (?:examines|reviews) (?:the )?EU trade policy and practices',title,re.I)
+        if not review or 'trade policy review' not in page.text.casefold():
+            return {'category':'business'},'bilingual-or-policy-scope-review'
+        category='policy';lifecycle='announced'
+        zh='世贸组织审议欧盟贸易政策与做法'
+        summary=['欧盟委员会发布了世贸组织审议欧盟贸易政策及做法的消息。具体讨论议题见官方原文。',
+                 'The European Commission reported on the WTO review of the EU’s trade policy and practices. See the official article for the topics discussed.']
+    elif source['id']=='ssb-statistics':
+        series=NORWAY_SERIES.get(norm(title))
+        if not series:return None,'unsupported-statistical-headline'
+        category='business';lifecycle='announced'
+        zh=f'挪威统计局更新{series}'
+        summary=[f'挪威统计局于 {first[:10]} 更新{series}，统计口径及数据见原文。',
+                 f'Statistics Norway updated its {title.lower()} on {first[:10]}. See the official release for the series and definitions.']
+    elif source['id']=='nbs-statistics':
+        match=NBS_SERIES.fullmatch(title)
+        series=CHINA_SERIES.get(norm(match[1])) if match else None
+        if not series:return None,'unsupported-statistical-headline'
+        month=MONTHS.index(match[2].title())+1
+        category='business';lifecycle='announced'
+        zh=f'中国国家统计局发布{match[3]}年{month}月{series}'
+        summary=[f'国家统计局发布中国{match[3]}年{month}月{series}，数据和口径见官方原文。',
+                 f'The National Bureau of Statistics of China released {match[1].lower()} for {match[2]} {match[3]}. See the official release for the figures and definitions.']
     elif source['id']=='fcdo':
         match=re.fullmatch(r"The (.+?) WTO Trade Policy Review: UK Statement - "+MONTH,title)
         places={'European Union’s':'欧盟','European Union\'s':'欧盟','China’s':'中国','China\'s':'中国'}
@@ -340,7 +404,9 @@ def gate(source,page,url,day,parent=None):
          title=[zh,title],summary=summary,originalTitle=title,published=first,found=isotime(),category=category,
          issuer=source['label'],region=source['scope'],lifecycle=lifecycle,effective=effective,origins=countries,
          productOriginal=sector,notice=doc[0] if doc else None,family=family,terms=source['license'],
-         issueStage=('registration' if lifecycle=='registration' else 'announced'))
+         issueStage=('registration' if lifecycle=='registration' else 'announced'),
+         dateEvidence='official-feed-and-original' if feed else 'official-original',
+         kind='updating-statistical-series' if source['id']=='ssb-statistics' else 'release')
     return result,'eligible'
 
 
@@ -393,6 +459,12 @@ class Harvest:
             if source['id']=='ons' and ('time series' in title.lower() or not re.search(r'UK trade|monthly estimate|price inflation|labour market',title,re.I)):continue
             if source['id']=='mofcom' and not re.search(r'/art/20\d{2}/',urlsplit(url).path):continue
             if source['id']=='uk-remedies' and ('(expired)' in title.lower() or not re.search('trade remedies notice',title,re.I)):continue
+            if source['id']=='nbs-statistics':
+                title=re.sub(r'^\d+\.\s*','',title)
+                if not re.fullmatch(r'/english/PressRelease/20\d{4}/t20\d{6}_\d+\.html',urlsplit(url).path):continue
+                m=NBS_SERIES.fullmatch(title)
+                if not m or norm(m[1]) not in CHINA_SERIES:continue
+            if source['id']=='ssb-statistics' and norm(title) not in NORWAY_SERIES:continue
             if source['id']=='xinhua-leaders' and not re.search(r'/20\d{6}/[^/]+/[^/]+\.html$',urlsplit(url).path):continue
             if source['id'] in {'fcdo','dbt'} and not re.search(r'WTO|trade|investment|visit|cooperation|tariff|export',title,re.I):continue
             output.append((url,title))
@@ -408,13 +480,18 @@ class Harvest:
             self.source_state[name]=status
             try:
                 body,base=self.net.request(source['index'],source['host'])
-                raw_links=get_links(body,source['adapter'])
-                if source['required'] and not raw_links:
+                raw_links=get_links(body,source['adapter'],source.get('allowEmpty',False))
+                hints={}
+                for entry in raw_links:
+                    if entry.get('hint'):
+                        try: hints[clean_url(urljoin(base,entry['url']),source['host'])]=entry['hint']
+                        except ReadError: pass
+                if source['required'] and not raw_links and not source.get('allowEmpty'):
                     raise ReadError('required index structure not recognized')
                 links=self.add_links(source,base,raw_links)
                 status['discovered']=len(links)
                 cap=4 if source['required'] else (3 if name=='eu-trade' else 1)
-                if name=='uk-remedies':cap=2
+                if name in {'uk-remedies','nbs-statistics','ssb-statistics','eu-trade'}:cap=2
                 for url,label in links[:cap]:
                     try:
                         if name=='uk-remedies':
@@ -428,14 +505,14 @@ class Harvest:
                                 self.check(source,target,t,url)
                             status['checked']+=len(leaf[:3])
                         else:
-                            self.check(source,url,label,None);status['checked']+=1
+                            self.check(source,url,label,None,hints.get(url));status['checked']+=1
                     except Budget:
                         raise
                     except (ReadError,ValueError,ET.ParseError) as error:
                         status['itemErrors']=status.get('itemErrors',0)+1
                         self.decision(source,url,label,'single-document-error',reason=str(error))
                 # Bounded discovery is considered complete for observed sources, not exhaustive.
-                if status.get('itemErrors') and status['checked']==0 and links:
+                if status.get('itemErrors') and (source['required'] or status['checked']==0) and links:
                     status['status']='incomplete'
                 status['accepted']=sum(r['sourceId']==name for r in self.rows)
                 status['notInspected']=max(0,len(links)-cap)
@@ -446,7 +523,7 @@ class Harvest:
             status['requests']=self.net.count-count
         return self.rows
 
-    def check(self,source,url,label,parent):
+    def check(self,source,url,label,parent,hint=None):
         current=self.resume.get(url)
         if current and current.get('sourceId')==source['id'] and current['expiresDay']==self.day.isoformat() and current['case']==label:
             self.verified[url]=current
@@ -456,11 +533,14 @@ class Harvest:
         raw,final=self.net.request(url,source['host'])
         if not member(source,final):raise ReadError('detail redirected outside approved route')
         page=Page(raw)
-        row,result=gate(source,page,final,self.day,parent)
+        row,result=gate(source,page,final,self.day,parent,hint)
         if result=='eligible' and identity_title(label)!=identity_title(page.title):
             row,result=None,'index-and-original-title-mismatch'
-        verified_date=eu_publication_date(page,final) if source['id']=='eu-trade' else official_date(page)
-        self.decision(source,final,label,result,originalTitle=page.title,published=verified_date,**indicators(page.title))
+        if (source['id'] in {'eu-trade','ssb-statistics','nbs-statistics'} and
+                result in {'missing-title-or-official-publication-date','index-and-original-title-mismatch'}):
+            raise ReadError(result)
+        verified_date=source_publication_date(source,page,final,hint)
+        self.decision(source,final,label,result,originalTitle=page.title,published=verified_date,feedDate=hint,**indicators(page.title))
         if result=='eligible':
             self.rows.append(row)
         elif result not in {'outside-window','associated-data-set','expired-not-current-alert'}:
@@ -485,6 +565,7 @@ def combine(history, discovered):
         old=byid.get(key)
         if old:
             watch=('originalTitle','lifecycle','effective','origins','productOriginal','notice','category')
+            if row.get('kind')=='updating-statistical-series':watch+=('published',)
             if not any(old.get(k)!=row.get(k) for k in watch):
                 duplicates.append({'id':key,'source':row['source']});continue
             if row['published']<old['published']:

@@ -42,15 +42,16 @@ export async function checkRecovery(env, controller, send = fetch, now = Date.no
     if (receipt?.day===day && manifest?.day===day && manifest?.mode==='daily' &&
         receipt?.hash===manifest?.sha256 && /^(schedule|cloudflare-cron)$/.test(receipt.event ?? '') &&
         /^\d+$/.test(String(receipt.verifiedRunId)) && /^[a-f0-9]{64}$/.test(receipt.hash ?? '')) return 'already-verified';
-    if (receipt?.day===day) return 'ambiguous-receipt';
   }
 
   const runs = await fetchJSON(send, REPO + '/actions/workflows/daily.yml/runs?branch=main&per_page=20', gh);
   if (!Array.isArray(runs?.workflow_runs)) throw new Error('could not verify workflow state');
+  let previousAttempts = 0;
   for (const run of runs.workflow_runs) {
     if (run.status !== 'completed' && (run.event === 'schedule' || (run.display_title ?? '').includes('cloudflare-cron'))) return 'daily-in-progress';
-    if ((run.display_title ?? '').includes('cloudflare-cron / ' + day)) return 'recovery-already-attempted';
+    if ((run.display_title ?? '').includes('cloudflare-cron / ' + day)) previousAttempts++;
   }
+  if (previousAttempts >= 2) return 'recovery-attempt-limit';
   const ticket = await signature(env.LAB_RECOVERY_HMAC, day, seconds);
   const sent = await send(REPO + '/actions/workflows/daily.yml/dispatches', {
     method:'POST', redirect:'error', headers: { ...gh.headers, 'Content-Type':'application/json' },

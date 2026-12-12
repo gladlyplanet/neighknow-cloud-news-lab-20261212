@@ -35,17 +35,26 @@ test('matching dated receipt and live manifest suppress the fallback',async()=>{
   ()=>json({content:btoa(JSON.stringify(proof))}),()=>json({day,sha256:hash,mode:'daily'})
  ),slot+1000),'already-verified');
 });
-test('ongoing daily or a previous backup attempt does not trigger more work',async()=>{
+test('an ongoing daily job or two prior backup attempts stop dispatch',async()=>{
  for(const run of [
    {event:'schedule',status:'queued'}, {event:'workflow_dispatch',status:'completed',display_title:'Cloud lab · cloudflare-cron / '+day}
  ]){
   assert.match(await checkRecovery(env,ctrl,sequence(
-   ()=>json(null,404),()=>json(null,404),()=>json(event([run]))
-  ),slot+1000),/daily-in-progress|recovery-already-attempted/);
+   ()=>json(null,404),()=>json(null,404),()=>json(event(run.status==='queued' ? [run] : [run,run]))
+  ),slot+1000),/daily-in-progress|recovery-attempt-limit/);
  }
 });
 test('unknown account access, a stale trigger or charge-sensitive missing credentials fail closed',async()=>{
  await assert.rejects(checkRecovery(env,ctrl,sequence(()=>json(null,404),()=>json(null,404),()=>json(null,403)),slot+1000),/403/);
  assert.equal(await checkRecovery({},ctrl,sequence(),slot+1000),'missing-isolated-credentials');
  assert.equal(await checkRecovery(env,ctrl,sequence(),slot+86_400_000),'outside-window');
+});
+
+test('a mismatching live manifest permits bounded recovery of the verified ledger',async()=>{
+ const proof={receipt:{day,hash,verifiedRunId:'123',event:'schedule'}};
+ const previous={event:'workflow_dispatch',status:'completed',conclusion:'failure',display_title:'Cloud lab · cloudflare-cron / '+day};
+ assert.equal(await checkRecovery(env,ctrl,sequence(
+  ()=>json({content:btoa(JSON.stringify(proof))}),()=>json({day,sha256:'b'.repeat(64),mode:'daily'}),
+  ()=>json(event([previous])),()=>json(null,204)
+ ),slot+1000),'dispatched');
 });

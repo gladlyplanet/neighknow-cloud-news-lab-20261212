@@ -15,10 +15,10 @@ on:
         type: string
   schedule:
     # Beijing 11:17 primary, 11:47 recovery. The second slot skips after a verified success.
-    - cron: '17 3 * * *'
-    - cron: '47 3 * * *'
-    # One-off extra validation after the original two slots had no event.
-    - cron: '8 5 12 12 *'
+    - cron: '17 11 * * *'
+      timezone: 'Asia/Shanghai'
+    - cron: '47 11 * * *'
+      timezone: 'Asia/Shanghai'
 permissions: {}
 concurrency:
   group: isolated-news-cloud-ledger

@@ -2,7 +2,11 @@ from datetime import datetime,timedelta,timezone
 from hashlib import sha256
 import hmac
 import unittest
-from lab import authenticate_recovery,plan,REPOSITORY
+from lab import authenticate_recovery,plan,REPOSITORY,digest,inspect,put
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 class RecoveryProof(unittest.TestCase):
@@ -29,6 +33,30 @@ class RecoveryProof(unittest.TestCase):
         with self.assertRaises(ValueError):
             authenticate_recovery(data,self.secret,self.when+timedelta(days=1))
         self.assertEqual(plan('workflow_dispatch',None,self.when,None)[0]['mode'],'manual')
+
+    def test_completed_ledger_repairs_a_mismatching_published_manifest_from_existing_bytes(self):
+        candidate={'meta':{'day':'2026-12-13','runId':'123','mode':'daily'},'items':[]}
+        def live_hash(value):
+            return {'sha256':value}
+        with TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            args=SimpleNamespace(store=root/'state',output=root/'out')
+            put(args.store/'latest.json',{**candidate,'receipt':{'hash':digest(candidate)}})
+            with patch('lab.event_info',return_value=('cloudflare-cron',self.when.isoformat(),'head','456','example')):
+                with patch('lab.live_manifest',return_value=live_hash(digest(candidate))):
+                    self.assertEqual(inspect(args,at=self.when),'skip')
+                with patch('lab.live_manifest',return_value=live_hash('a'*64)), patch('lab.site') as copy_site:
+                    self.assertEqual(inspect(args,at=self.when),'needs-deploy')
+                    self.assertEqual(copy_site.call_args.args[0],candidate)
+
+    def test_conflicting_ledger_proof_fails_before_collection(self):
+        with TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            args=SimpleNamespace(store=root/'state',output=root/'out')
+            put(args.store/'latest.json',{'meta':{'day':'2026-12-13'},'items':[],'receipt':{'hash':'a'*64}})
+            with patch('lab.event_info',return_value=('cloudflare-cron',self.when.isoformat(),'head','456','example')):
+                with self.assertRaisesRegex(ValueError,'conflicts'):
+                    inspect(args,at=self.when)
 
     def test_followup_does_not_repeat_completed_day(self):
         self.assertEqual(plan('cloudflare-cron',None,self.when,'2026-12-13',self.when),(None,'day-already-published'))

@@ -60,8 +60,57 @@
       "/news/"
     ],
     "license": "https://commission.europa.eu/legal-notice_en",
+    "required": true,
+    "scope": "欧盟"
+  },
+  {
+    "id": "ssb-statistics",
+    "label": [
+      "挪威统计局",
+      "Statistics Norway"
+    ],
+    "host": "www.ssb.no",
+    "index": "https://www.ssb.no/en/rss/",
+    "adapter": "feed",
+    "paths": [
+      "/en/"
+    ],
+    "license": "https://www.ssb.no/en/diverse/lisens",
+    "required": true,
+    "allowEmpty": true,
+    "scope": "Norway"
+  },
+  {
+    "id": "nbs-statistics",
+    "label": [
+      "中国国家统计局",
+      "National Bureau of Statistics of China"
+    ],
+    "host": "www.stats.gov.cn",
+    "index": "https://www.stats.gov.cn/english/PressRelease/",
+    "adapter": "html",
+    "paths": [
+      "/english/PressRelease/"
+    ],
+    "license": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+    "required": true,
+    "scope": "China"
+  },
+  {
+    "id": "uganda-embassy",
+    "label": [
+      "乌干达驻华大使馆",
+      "Embassy of Uganda in China"
+    ],
+    "host": "beijing.mofa.go.ug",
+    "index": "https://beijing.mofa.go.ug/",
+    "adapter": "html",
+    "paths": [
+      "/article/"
+    ],
+    "license": "https://beijing.mofa.go.ug/",
     "required": false,
-    "scope": "欧盟",
+    "scope": "Uganda",
     "rights": "reference-only"
   },
   {
