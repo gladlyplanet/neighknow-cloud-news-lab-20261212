@@ -210,8 +210,17 @@ def eu_publication_date(page,url):
             item=json.loads(block)
         except (ValueError,TypeError):
             continue
-        if isinstance(item,dict) and item.get('@type')=='NewsArticle' and item.get('url') in (url.removesuffix('_en'),url):
-            stamp=published(item.get('datePublished'))
+        documents=item.get('@graph',[item]) if isinstance(item,dict) else item
+        if not isinstance(documents,list):continue
+        for row in documents:
+            if not isinstance(row,dict):continue
+            typ=row.get('@type')
+            if 'NewsArticle' not in (typ if isinstance(typ,list) else [typ]):continue
+            parent=row.get('mainEntityOfPage')
+            addresses=[row.get('url'),row.get('@id'),parent.get('@id') if isinstance(parent,dict) else parent]
+            if not any(isinstance(address,str) and address.split('#',1)[0].rstrip('/') in (url.removesuffix('_en'),url) for address in addresses):
+                continue
+            stamp=published(row.get('datePublished'))
             if stamp and stamp[:10]==published(dates[0]):recorded.append(stamp)
     return recorded[0] if len(set(recorded))==1 else None
 
