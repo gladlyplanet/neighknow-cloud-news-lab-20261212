@@ -1,0 +1,11 @@
+{
+  "cron": null,
+  "day": "2026-12-12",
+  "event": "workflow_dispatch",
+  "hash": "cdcd3746ec8b233171fbc0db6c6f25a5c0ec7a263782b9260e745e4ac9da318e",
+  "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
+  "manifest": "manual/manifest.json",
+  "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48923589134",
+  "verified": "2026-12-12T03:11:38.149822+00:00",
+  "verifiedRunId": "48923589134"
+}
