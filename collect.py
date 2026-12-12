@@ -186,7 +186,7 @@ class Page(HTMLParser):
 
 
 def official_date(page):
-    for k in ('govuk:first-published-at','article:published_time','pubdate','datePublished'.lower()):
+    for k in ('govuk:first-published-at','article:published_time','og:article:published_time','pubdate','publishdate','datepublished'):
         if d:=published(page.meta.get(k)):return d
     if m:=re.search(r'\b(?:Released|Release date|Published)\s*:?\s*('+DAY+r')\b',page.text):
         return published(m[1])
@@ -232,6 +232,8 @@ def gate(source,page,url,day,parent=None):
     if source.get('rights')=='reference-only':
         hint='leader' if source['id']=='xinhua-leaders' else 'business'
         return {'originalTitle':title,'source':url,'published':first,'category':hint},'source-rights-or-bilingual-review'
+    if not source.get('license'):
+        return None,'source-licensing-evidence-missing'
     if source['id']=='ons':
         if re.search(r'\btime series\b',title,re.I):return None,'associated-data-set'
         profiles=[
@@ -257,14 +259,14 @@ def gate(source,page,url,day,parent=None):
         if not re.search(r'(?:classification|classif(?:y|ied)|commodity code|heading|subheading)',page.text,re.I):
             return None,'classification-not-corroborated'
         category='policy';lifecycle='announced'
-        zh=f'英国发布第 {number[1]} 号海关商品归类指引：{title[:number.start()].strip()}'
+        zh=f'英国发布第 {number[1]} 号海关商品归类指引'
         summary=['英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。',
                  'UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions.']
         key=f'govuk-tariff-notice-{first[:4]}-{number[1]}'
     elif source['id']=='uk-remedies':
         if re.search(r'\bexpired\b|revocation',title,re.I):return None,'expired-not-current-alert'
         if re.search(r'\bproposed\b|consultation|initiation|intention',title,re.I):return None,'proposal-or-investigation-review'
-        m=re.fullmatch(r'Trade remedies notice (20\d{2}/\d+): registration of imports of (.+) from (.+)',title,re.I)
+        m=re.fullmatch(r'Trade remedies notice (20\d{2}/\d+): registration of imports of (.+?) (?:originating )?from (.+)',title,re.I)
         if not m:return None,'legal-stage-or-product-scope-review'
         doc=DOC.search(m[1]);sector=m[2]
         countries=re.split(r',\s*|\s+and\s+',m[3].rstrip('.'))
@@ -276,7 +278,7 @@ def gate(source,page,url,day,parent=None):
         effective=published(mdate[1]) if mdate else None
         if not effective:return None,'registration-commencement-unverified'
         origins='、'.join(COUNTRIES[c] for c in countries)
-        zh=f'英国对来自{origins}的特定商品实行进口登记（{doc[0]}）'
+        zh=f'英国公布对原产于{origins}的特定商品的进口登记安排（{doc[0]}）'
         category='alert';lifecycle='registration'
         summary=[f'公告所列商品登记自 {effective} 起适用，原产地为{origins}。登记公告未设定最终反倾销税。调查结案后的状态需另查。',
                  f'Registration from {effective} applies to the goods and origins specified in the notice. The notice does not set a definitive anti-dumping duty. Check later case status separately.']
@@ -349,7 +351,7 @@ class Harvest:
             if source['id']=='uk-tariff' and not re.search(r'Tariff notice \d{1,3}',title,re.I):continue
             if source['id']=='ons' and ('time series' in title.lower() or not re.search(r'UK trade|monthly estimate|price inflation|labour market',title,re.I)):continue
             if source['id']=='uk-remedies' and ('(expired)' in title.lower() or not re.search('trade remedies notice',title,re.I)):continue
-            if source['id']=='xinhua-leaders' and not re.search(r'/20\d{6}/[a-f0-9]+/c\.html$',urlsplit(url).path):continue
+            if source['id']=='xinhua-leaders' and not re.search(r'/20\d{6}/[^/]+/[^/]+\.html$',urlsplit(url).path):continue
             if source['id'] in {'fcdo','dbt'} and not re.search(r'WTO|trade|investment|visit|cooperation|tariff|export',title,re.I):continue
             output.append((url,title))
             seen.add(url)
@@ -363,7 +365,10 @@ class Harvest:
             self.source_state[name]=status
             try:
                 body,base=self.net.request(source['index'],source['host'])
-                links=self.add_links(source,base,get_links(body,source['adapter']))
+                raw_links=get_links(body,source['adapter'])
+                if source['required'] and not raw_links:
+                    raise ReadError('required index structure not recognized')
+                links=self.add_links(source,base,raw_links)
                 status['discovered']=len(links)
                 cap=4 if source['required'] else 1
                 if name=='uk-remedies':cap=2
@@ -409,6 +414,8 @@ class Harvest:
         if not member(source,final):raise ReadError('detail redirected outside approved route')
         page=Page(raw)
         row,result=gate(source,page,final,self.day,parent)
+        if result=='eligible' and identity_title(label)!=identity_title(page.title):
+            row,result=None,'index-and-original-title-mismatch'
         self.decision(source,final,label,result,originalTitle=page.title,published=official_date(page),**indicators(page.title))
         if result=='eligible':
             self.rows.append(row)

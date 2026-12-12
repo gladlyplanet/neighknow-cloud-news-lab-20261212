@@ -90,7 +90,7 @@ def page(snapshot,locale,manual=False):
     def link(r):
         return '<a href="'+escape(r['source'],quote=True)+'" rel="noreferrer">'+t('查看官方原文','Official original')+'</a>'
     def article(r):
-        info=' · '.join([t('来源日期 ','Publication ')+r['published'][:10],r['issuer'][int(en)], {'英国':'United Kingdom','全球／英国':'Global / UK','英国／全球':'UK / Global'}.get(r['region'],r['region']) if en else r['region'],STATES[r['lifecycle']][int(en)]])
+        info=' · '.join([t('来源日期 ','Publication ')+r['published'][:10],r['issuer'][int(en)], {'英国':'United Kingdom','全球／英国':'Global / UK','英国／全球':'UK / Global'}.get(r['region'],r['region']) if en else {'UK':'英国'}.get(r['region'],r['region']),STATES[r['lifecycle']][int(en)]])
         scope=[]
         if r.get('productOriginal'):
             scope.append(t('公告品名 ','Product in notice ')+r['productOriginal'])
