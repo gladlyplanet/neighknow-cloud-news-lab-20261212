@@ -1,0 +1,28 @@
+{
+  "added": 7,
+  "bytes": 2097633,
+  "commit": "5a68b0d2c4c6b20e2e4c5a537409259045906e48",
+  "cron": null,
+  "duplicates": 0,
+  "event": "workflow_dispatch",
+  "expectedHash": "c5411a70d037938eed473e95cf8c61cce6f20089f8df41d78d0a9064bba6c8ab",
+  "finished": "2026-12-12T06:40:00.173483+00:00",
+  "githubCreated": null,
+  "githubEvent": "workflow_dispatch",
+  "independentlyVerified": 7,
+  "missingRequired": [],
+  "paidApiCalls": 0,
+  "plan": {
+    "day": "2026-12-12",
+    "mode": "manual",
+    "slot": null
+  },
+  "policyRequests": 11,
+  "reason": "ready",
+  "requests": 32,
+  "revised": 0,
+  "runId": "48942727944",
+  "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48942727944",
+  "started": "2026-12-12T06:39:44.697942+00:00",
+  "state": "needs-deploy"
+}
