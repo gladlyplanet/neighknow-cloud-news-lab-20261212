@@ -7,3 +7,5 @@ The daily trigger runs at 11:17 Beijing time and has one conditional recovery sl
 The cloud manual workflow records a separate acceptance specimen and does not consume either of the requested two scheduled runs.
 
 Evidence is retained on the independent data branch; official archives are not connected.
+
+The December 12 technical trial uses an additional 13:08 Beijing recovery window after both normal slots had no schedule event as of 12:56. The date guard allows that slot to collect only on 2026-12-12.

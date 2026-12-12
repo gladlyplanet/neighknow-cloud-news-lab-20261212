@@ -15,6 +15,8 @@ from collect import BJ, CATEGORIES, COUNTRIES, STATES, Harvest, Network, combine
 
 PRIMARY='17 3 * * *'
 RECOVERY='47 3 * * *'
+EXTRA_TODAY='8 5 12 12 *'
+EXTRA_DAY='2026-12-12'
 REPOSITORY='gladlyplanet/neighknow-cloud-news-lab-20261212'
 BASE='https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/'
 FORMATS=('zh-CN','en')
@@ -43,13 +45,15 @@ def plan(event,cron,at,last_complete,case_started=None):
     scheduled=None
     today=now.date().isoformat()
     if event=='schedule':
-        if cron not in (PRIMARY,RECOVERY):
+        if cron not in (PRIMARY,RECOVERY,EXTRA_TODAY):
             return None,'unknown-schedule'
         minute,hour,*_=cron.split(' ')
         ref=(case_started or at).astimezone(timezone.utc)
         scheduled=ref.replace(hour=int(hour),minute=int(minute),second=0,microsecond=0)
         if scheduled>ref:scheduled-=timedelta(days=1)
         planned=scheduled.astimezone(BJ).date().isoformat()
+        if cron==EXTRA_TODAY and planned!=EXTRA_DAY:
+            return None,'outside-one-off-recovery-date'
         if planned!=today:
             return None,'cross-day-late-schedule'
         if last_complete and last_complete>=planned:
