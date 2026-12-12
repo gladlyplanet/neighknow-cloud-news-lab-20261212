@@ -1,0 +1,288 @@
+{
+  "added": [
+    "url-940925e849b490b59085",
+    "ons-trade-in-goods-and-services-2026-10",
+    "ons-monthly-gdp-estimate-2026-10",
+    "govuk-doc-2026-34",
+    "govuk-tariff-notice-2026-12",
+    "govuk-tariff-notice-2026-11",
+    "govuk-tariff-notice-2026-10"
+  ],
+  "duplicates": [],
+  "items": [
+    {
+      "category": "diplomat",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T02:52:59.358793+00:00",
+      "found": "2026-12-12T02:52:59.358793+00:00",
+      "id": "url-940925e849b490b59085",
+      "index": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "issueStage": "announced",
+      "issuer": [
+        "英国外交、联邦及发展事务部",
+        "Foreign, Commonwealth & Development Office"
+      ],
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "The European Union's WTO Trade Policy Review: UK Statement - December 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-11T10:18:59+00:00",
+      "region": "全球／英国",
+      "revisions": [],
+      "source": "https://www.gov.uk/government/speeches/the-european-unions-wto-trade-policy-review-uk-statement-december-2026",
+      "sourceId": "fcdo",
+      "summary": [
+        "英国官方公布驻世贸组织代表的贸易政策审议声明。声明内容见原文。",
+        "The UK published its representative’s statement in a WTO Trade Policy Review. See the official transcript for the positions expressed."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国常驻代表在世贸组织欧盟贸易政策审议中发表声明",
+        "The European Union's WTO Trade Policy Review: UK Statement - December 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T02:52:53.579115+00:00",
+      "found": "2026-12-12T02:52:53.579115+00:00",
+      "id": "ons-trade-in-goods-and-services-2026-10",
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "issueStage": "announced",
+      "issuer": [
+        "英国国家统计局",
+        "Office for National Statistics"
+      ],
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "UK trade: October 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-11",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.ons.gov.uk/releases/uktradeoctober2026",
+      "sourceId": "ons",
+      "summary": [
+        "英国国家统计局发布2026年10月的货物和服务贸易统计。",
+        "The ONS released trade in goods and services for October 2026."
+      ],
+      "terms": "https://www.ons.gov.uk/help/termsandconditions",
+      "title": [
+        "2026年10月英国货物和服务贸易统计",
+        "UK trade: October 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T02:52:53.628214+00:00",
+      "found": "2026-12-12T02:52:53.628214+00:00",
+      "id": "ons-monthly-gdp-estimate-2026-10",
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "issueStage": "announced",
+      "issuer": [
+        "英国国家统计局",
+        "Office for National Statistics"
+      ],
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "GDP monthly estimate, UK: October 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-11",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026",
+      "sourceId": "ons",
+      "summary": [
+        "英国国家统计局发布2026年10月的国内生产总值月度估计。",
+        "The ONS released monthly gdp estimate for October 2026."
+      ],
+      "terms": "https://www.ons.gov.uk/help/termsandconditions",
+      "title": [
+        "2026年10月英国国内生产总值月度估计",
+        "GDP monthly estimate, UK: October 2026"
+      ]
+    },
+    {
+      "category": "alert",
+      "effective": "2026-12-04",
+      "family": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping",
+      "firstFound": "2026-12-12T02:52:57.488832+00:00",
+      "found": "2026-12-12T02:52:57.488832+00:00",
+      "id": "govuk-doc-2026-34",
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "issueStage": "registration",
+      "issuer": [
+        "英国商业与贸易部",
+        "Department for Business and Trade"
+      ],
+      "lifecycle": "registration",
+      "notice": "2026/34",
+      "originalTitle": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "origins": [
+        "India",
+        "Taiwan",
+        "Turkey",
+        "Vietnam"
+      ],
+      "productOriginal": "coated steel products",
+      "published": "2026-12-03T10:00:03+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam",
+      "sourceId": "uk-remedies",
+      "summary": [
+        "公告所列商品登记自 2026-12-04 起适用，原产地为印度、中国台湾、土耳其、越南。登记公告未设定最终反倾销税。调查结案后的状态需另查。",
+        "Registration from 2026-12-04 applies to the goods and origins specified in the notice. The notice does not set a definitive anti-dumping duty. Check later case status separately."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国对来自印度、中国台湾、土耳其、越南的特定商品实行进口登记（2026/34）",
+        "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam"
+      ]
+    },
+    {
+      "category": "policy",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T02:52:54.863469+00:00",
+      "found": "2026-12-12T02:52:54.863469+00:00",
+      "id": "govuk-tariff-notice-2026-12",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "issueStage": "announced",
+      "issuer": [
+        "英国税务海关总署",
+        "HM Revenue & Customs"
+      ],
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Doors and their frames and thresholds (Tariff notice 12)",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-02T10:22:19+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/guidance/doors-and-their-frames-and-thresholds-tariff-notice-12",
+      "sourceId": "uk-tariff",
+      "summary": [
+        "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+        "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国发布第 12 号海关商品归类指引：Doors and their frames and thresholds",
+        "Doors and their frames and thresholds (Tariff notice 12)"
+      ]
+    },
+    {
+      "category": "policy",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T02:52:55.019604+00:00",
+      "found": "2026-12-12T02:52:55.019604+00:00",
+      "id": "govuk-tariff-notice-2026-11",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "issueStage": "announced",
+      "issuer": [
+        "英国税务海关总署",
+        "HM Revenue & Customs"
+      ],
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Gnomes of textile (Tariff notice 11)",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-02T08:28:01+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/guidance/gnomes-of-textile-tariff-notice-11",
+      "sourceId": "uk-tariff",
+      "summary": [
+        "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+        "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国发布第 11 号海关商品归类指引：Gnomes of textile",
+        "Gnomes of textile (Tariff notice 11)"
+      ]
+    },
+    {
+      "category": "policy",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-12T02:52:55.707172+00:00",
+      "found": "2026-12-12T02:52:55.707172+00:00",
+      "id": "govuk-tariff-notice-2026-10",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "issueStage": "announced",
+      "issuer": [
+        "英国税务海关总署",
+        "HM Revenue & Customs"
+      ],
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-02T07:40:40+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/guidance/plastic-tubes-and-fittings-for-use-with-healthcare-infusion-systems-for-administering-liquids-tariff-notice-10",
+      "sourceId": "uk-tariff",
+      "summary": [
+        "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+        "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国发布第 10 号海关商品归类指引：Plastic tubes and fittings for use with healthcare infusion systems for administering liquids",
+        "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)"
+      ]
+    }
+  ],
+  "meta": {
+    "bytes": 1890556,
+    "commit": "8d2c280792c62cdd0dfb9ebe3db4acd11a005551",
+    "cron": null,
+    "day": "2026-12-12",
+    "event": "workflow_dispatch",
+    "finished": "2026-12-12T02:53:08.180617+00:00",
+    "githubCreated": null,
+    "independentlyVerified": 7,
+    "latestPublished": "2026-12-11",
+    "missingRequired": [],
+    "mode": "manual",
+    "paidApiCalls": 0,
+    "plan": {
+      "day": "2026-12-12",
+      "mode": "manual",
+      "slot": null
+    },
+    "reason": "ready",
+    "requests": 27,
+    "runId": "48921804040",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48921804040",
+    "slot": null,
+    "started": "2026-12-12T02:52:52.949614+00:00",
+    "state": "complete"
+  },
+  "receipt": {
+    "cron": null,
+    "day": "2026-12-12",
+    "event": "workflow_dispatch",
+    "hash": "bfd49e03d0d705dd10155e0858928ec8b73d15b37d21b63db21dfcf42fd0b493",
+    "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
+    "manifest": "manual/manifest.json",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/48921804040",
+    "verified": "2026-12-12T02:53:17.624299+00:00",
+    "verifiedRunId": "48921804040"
+  },
+  "revised": []
+}
