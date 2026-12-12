@@ -1,0 +1,541 @@
+{
+  "bytes": 2018482,
+  "decisions": [
+    {
+      "decision": "eligible",
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "listingTitle": "UK trade: October 2026",
+      "observedStage": "review",
+      "originalTitle": "UK trade: October 2026",
+      "published": "2026-12-11",
+      "sourceId": "ons",
+      "topics": [],
+      "url": "https://www.ons.gov.uk/releases/uktradeoctober2026"
+    },
+    {
+      "decision": "eligible",
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "listingTitle": "GDP monthly estimate, UK: October 2026",
+      "observedStage": "review",
+      "originalTitle": "GDP monthly estimate, UK: October 2026",
+      "published": "2026-12-11",
+      "sourceId": "ons",
+      "topics": [],
+      "url": "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026"
+    },
+    {
+      "decision": "eligible",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Doors and their frames and thresholds (Tariff notice 12)",
+      "observedStage": "review",
+      "originalTitle": "Doors and their frames and thresholds (Tariff notice 12)",
+      "published": "2026-12-02T10:22:19+00:00",
+      "sourceId": "uk-tariff",
+      "topics": [
+        "tariff"
+      ],
+      "url": "https://www.gov.uk/guidance/doors-and-their-frames-and-thresholds-tariff-notice-12"
+    },
+    {
+      "decision": "eligible",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Gnomes of textile (Tariff notice 11)",
+      "observedStage": "review",
+      "originalTitle": "Gnomes of textile (Tariff notice 11)",
+      "published": "2026-12-02T08:28:01+00:00",
+      "sourceId": "uk-tariff",
+      "topics": [
+        "tariff"
+      ],
+      "url": "https://www.gov.uk/guidance/gnomes-of-textile-tariff-notice-11"
+    },
+    {
+      "decision": "eligible",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
+      "observedStage": "review",
+      "originalTitle": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
+      "published": "2026-12-02T07:40:40+00:00",
+      "sourceId": "uk-tariff",
+      "topics": [
+        "tariff"
+      ],
+      "url": "https://www.gov.uk/guidance/plastic-tubes-and-fittings-for-use-with-healthcare-infusion-systems-for-administering-liquids-tariff-notice-10"
+    },
+    {
+      "decision": "outside-window",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Sourdough (Liquid) (Tariff notice 9)",
+      "observedStage": "review",
+      "originalTitle": "Sourdough (Liquid) (Tariff notice 9)",
+      "published": "2026-05-28T09:04:42+01:00",
+      "sourceId": "uk-tariff",
+      "topics": [
+        "tariff"
+      ],
+      "url": "https://www.gov.uk/guidance/sourdough-liquid-tariff-notice-9"
+    },
+    {
+      "decision": "eligible",
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "listingTitle": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "observedStage": "review",
+      "originalTitle": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "published": "2026-12-03T10:00:03+00:00",
+      "sourceId": "uk-remedies",
+      "topics": [
+        "trade-remedy"
+      ],
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam"
+    },
+    {
+      "decision": "outside-window",
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "listingTitle": "Trade remedies notice 2026/33: registration of imports of robot lawn mowers originating from China",
+      "observedStage": "review",
+      "originalTitle": "Trade remedies notice 2026/33: registration of imports of robot lawn mowers originating from China",
+      "published": "2026-11-18T15:30:04+00:00",
+      "sourceId": "uk-remedies",
+      "topics": [
+        "trade-remedy"
+      ],
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-robot-lawn-mowers-from-china-anti-dumping/trade-remedies-notice-202633-registration-of-imports-of-robot-lawn-mowers-originating-from-china"
+    },
+    {
+      "decision": "source-rights-or-bilingual-review",
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "listingTitle": "WTO examines EU trade policy and practices",
+      "observedStage": "review",
+      "originalTitle": "WTO examines EU trade policy and practices",
+      "published": "2026-12-08T14:07:43+01:00",
+      "sourceId": "eu-trade",
+      "topics": [],
+      "url": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en"
+    },
+    {
+      "decision": "single-document-error",
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "listingTitle": "Commission imposes duties on unfairly subsidised imports of lightweight thermal paper",
+      "reason": "HTTP 429",
+      "sourceId": "eu-trade",
+      "url": "https://policy.trade.ec.europa.eu/news/commission-imposes-duties-unfairly-subsidised-imports-lightweight-thermal-paper-2026-12-04_en"
+    },
+    {
+      "decision": "eligible",
+      "index": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "listingTitle": "The European Union's WTO Trade Policy Review: UK Statement - December 2026",
+      "observedStage": "review",
+      "originalTitle": "The European Union's WTO Trade Policy Review: UK Statement - December 2026",
+      "published": "2026-12-11T10:18:59+00:00",
+      "sourceId": "fcdo",
+      "topics": [],
+      "url": "https://www.gov.uk/government/speeches/the-european-unions-wto-trade-policy-review-uk-statement-december-2026"
+    },
+    {
+      "decision": "outside-window",
+      "index": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "listingTitle": "Appealing a civil monetary penalty for a breach of trade sanctions",
+      "observedStage": "review",
+      "originalTitle": "Appealing a civil monetary penalty for a breach of trade sanctions",
+      "published": "2024-09-12T00:00:00+01:00",
+      "sourceId": "dbt",
+      "topics": [],
+      "url": "https://www.gov.uk/guidance/appealing-a-civil-monetary-penalty-for-a-breach-of-trade-sanctions"
+    },
+    {
+      "decision": "source-rights-or-bilingual-review",
+      "index": "https://english.news.cn/cnleaders/xistime/Latest.htm",
+      "listingTitle": "Xi to attend G20 summit in U.S.",
+      "observedStage": "review",
+      "originalTitle": "Xi to attend G20 summit in U.S.",
+      "published": "2026-12-11",
+      "sourceId": "xinhua-leaders",
+      "topics": [],
+      "url": "https://english.news.cn/20261211/b781fe50a6894ec68ad4e0bd4ada7b51/c.html"
+    }
+  ],
+  "finished": "2026-12-12T11:49:25.097676+00:00",
+  "held": [
+    {
+      "category": "business",
+      "evidenceLinks": [],
+      "observedStage": "review",
+      "originalTitle": "WTO examines EU trade policy and practices",
+      "published": "2026-12-08T14:07:43+01:00",
+      "reason": "source-rights-or-bilingual-review",
+      "sourceId": "eu-trade",
+      "topics": [],
+      "url": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en"
+    },
+    {
+      "category": "leader",
+      "evidenceLinks": [],
+      "observedStage": "review",
+      "originalTitle": "Xi to attend G20 summit in U.S.",
+      "published": "2026-12-11",
+      "reason": "source-rights-or-bilingual-review",
+      "sourceId": "xinhua-leaders",
+      "topics": [],
+      "url": "https://english.news.cn/20261211/b781fe50a6894ec68ad4e0bd4ada7b51/c.html"
+    }
+  ],
+  "independentlyVerified": 7,
+  "missingRequired": [],
+  "paidApiCalls": 0,
+  "policyRequests": 11,
+  "requests": 32,
+  "requestsLog": [
+    {
+      "at": "2026-12-12T11:49:06.106334+00:00",
+      "http": 404,
+      "lane": "general",
+      "url": "https://www.ons.gov.uk/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:06.328195+00:00",
+      "bytes": 6418,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest"
+    },
+    {
+      "at": "2026-12-12T11:49:06.581309+00:00",
+      "bytes": 44970,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.ons.gov.uk/releases/uktradeoctober2026"
+    },
+    {
+      "at": "2026-12-12T11:49:06.624855+00:00",
+      "bytes": 46116,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026"
+    },
+    {
+      "at": "2026-12-12T11:49:06.671329+00:00",
+      "bytes": 1413,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:06.698964+00:00",
+      "bytes": 200515,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/collections/tariff-notices"
+    },
+    {
+      "at": "2026-12-12T11:49:07.091750+00:00",
+      "bytes": 75340,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/guidance/doors-and-their-frames-and-thresholds-tariff-notice-12"
+    },
+    {
+      "at": "2026-12-12T11:49:07.451545+00:00",
+      "bytes": 75108,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/guidance/gnomes-of-textile-tariff-notice-11"
+    },
+    {
+      "at": "2026-12-12T11:49:07.665770+00:00",
+      "bytes": 81149,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/guidance/plastic-tubes-and-fittings-for-use-with-healthcare-infusion-systems-for-administering-liquids-tariff-notice-10"
+    },
+    {
+      "at": "2026-12-12T11:49:08.630425+00:00",
+      "bytes": 76255,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/guidance/sourdough-liquid-tariff-notice-9"
+    },
+    {
+      "at": "2026-12-12T11:49:09.138360+00:00",
+      "bytes": 142502,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/collections/trade-remedies-notices"
+    },
+    {
+      "at": "2026-12-12T11:49:09.381232+00:00",
+      "bytes": 70927,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping"
+    },
+    {
+      "at": "2026-12-12T11:49:09.597068+00:00",
+      "bytes": 80231,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam"
+    },
+    {
+      "at": "2026-12-12T11:49:09.816620+00:00",
+      "bytes": 68930,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-robot-lawn-mowers-from-china-anti-dumping"
+    },
+    {
+      "at": "2026-12-12T11:49:10.034383+00:00",
+      "bytes": 73464,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-robot-lawn-mowers-from-china-anti-dumping/trade-remedies-notice-202633-registration-of-imports-of-robot-lawn-mowers-originating-from-china"
+    },
+    {
+      "at": "2026-12-12T11:49:10.261940+00:00",
+      "bytes": 1648,
+      "http": 200,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:10.464127+00:00",
+      "bytes": 46070,
+      "http": 200,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/node/2/rss_en"
+    },
+    {
+      "at": "2026-12-12T11:49:10.783705+00:00",
+      "bytes": 80309,
+      "http": 200,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en"
+    },
+    {
+      "at": "2026-12-12T11:49:11.118834+00:00",
+      "http": 429,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/news/commission-imposes-duties-unfairly-subsidised-imports-lightweight-thermal-paper-2026-12-04_en"
+    },
+    {
+      "at": "2026-12-12T11:49:11.298706+00:00",
+      "bytes": 14288,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom"
+    },
+    {
+      "at": "2026-12-12T11:49:11.329416+00:00",
+      "bytes": 75096,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.gov.uk/government/speeches/the-european-unions-wto-trade-policy-review-uk-statement-december-2026"
+    },
+    {
+      "at": "2026-12-12T11:49:11.534391+00:00",
+      "bytes": 12295,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom"
+    },
+    {
+      "at": "2026-12-12T11:49:11.569075+00:00",
+      "bytes": 80016,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.gov.uk/guidance/appealing-a-civil-monetary-penalty-for-a-breach-of-trade-sanctions"
+    },
+    {
+      "at": "2026-12-12T11:49:11.790368+00:00",
+      "http": 404,
+      "lane": "general",
+      "url": "https://english.news.cn/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:12.783839+00:00",
+      "bytes": 8542,
+      "http": 200,
+      "lane": "general",
+      "url": "https://english.news.cn/cnleaders/xistime/Latest.htm"
+    },
+    {
+      "at": "2026-12-12T11:49:14.481462+00:00",
+      "bytes": 6792,
+      "http": 200,
+      "lane": "general",
+      "url": "https://english.news.cn/20261211/b781fe50a6894ec68ad4e0bd4ada7b51/c.html"
+    },
+    {
+      "at": "2026-12-12T11:49:14.893148+00:00",
+      "http": 403,
+      "lane": "general",
+      "url": "https://www.regjeringen.no/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:14.997684+00:00",
+      "error": "URLError",
+      "lane": "general",
+      "url": "https://www.trade.go.ke/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:21.618108+00:00",
+      "error": "URLError",
+      "lane": "general",
+      "url": "https://www.motigh.org/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:22.312112+00:00",
+      "bytes": 87,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.meti.gov.sg/robots.txt"
+    },
+    {
+      "at": "2026-12-12T11:49:23.044486+00:00",
+      "bytes": 650001,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.meti.gov.sg/newsroom/"
+    },
+    {
+      "at": "2026-12-12T11:49:24.385340+00:00",
+      "error": "URLError",
+      "lane": "general",
+      "url": "https://english.mofcom.gov.cn/robots.txt"
+    }
+  ],
+  "sourceCoverage": {
+    "dbt": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 8,
+      "index": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "notInspected": 7,
+      "requests": 2,
+      "required": false,
+      "scope": "全球／英国",
+      "status": "complete"
+    },
+    "eu-trade": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 2,
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "itemErrors": 1,
+      "notInspected": 0,
+      "requests": 4,
+      "required": false,
+      "scope": "欧盟",
+      "status": "complete"
+    },
+    "fcdo": {
+      "accepted": 1,
+      "checked": 1,
+      "discovered": 1,
+      "index": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "notInspected": 0,
+      "requests": 2,
+      "required": false,
+      "scope": "全球／英国",
+      "status": "complete"
+    },
+    "ghana": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.motigh.org/",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "西非",
+      "status": "incomplete"
+    },
+    "kenya": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.trade.go.ke/index.php/news",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "东非",
+      "status": "incomplete"
+    },
+    "mofcom": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://english.mofcom.gov.cn/News/index.html",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "中国／全球",
+      "status": "incomplete"
+    },
+    "norway": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.regjeringen.no/en/aktuelt/news/id2006120/",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "北欧",
+      "status": "incomplete"
+    },
+    "ons": {
+      "accepted": 2,
+      "checked": 2,
+      "discovered": 2,
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "notInspected": 0,
+      "requests": 4,
+      "required": true,
+      "scope": "UK",
+      "status": "complete"
+    },
+    "singapore": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.meti.gov.sg/newsroom/",
+      "reason": "document exceeds byte ceiling",
+      "requests": 2,
+      "required": false,
+      "scope": "东南亚",
+      "status": "incomplete"
+    },
+    "uk-remedies": {
+      "accepted": 1,
+      "checked": 2,
+      "discovered": 60,
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "notInspected": 58,
+      "requests": 5,
+      "required": true,
+      "scope": "UK",
+      "status": "complete"
+    },
+    "uk-tariff": {
+      "accepted": 3,
+      "checked": 4,
+      "discovered": 126,
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "notInspected": 122,
+      "requests": 6,
+      "required": true,
+      "scope": "UK",
+      "status": "complete"
+    },
+    "xinhua-leaders": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 15,
+      "index": "https://english.news.cn/cnleaders/xistime/Latest.htm",
+      "notInspected": 14,
+      "requests": 3,
+      "required": false,
+      "scope": "中国／全球",
+      "status": "complete"
+    }
+  }
+}
