@@ -1,15 +1,27 @@
 {
-  "added": [
-    "ons-consumer-price-inflation-2026-11",
-    "ons-producer-price-inflation-2026-11",
-    "url-060e94046bebd39b0a42",
-    "url-2d1187b0acaa92dc2b7d",
-    "url-05eff0c57b556f758f3f",
-    "url-aa263f45fa3e2c8ced34",
-    "url-52d8daf6c0b4af030239",
-    "govuk-doc-2026-34"
+  "added": [],
+  "duplicates": [
+    {
+      "id": "url-060e94046bebd39b0a42",
+      "source": "https://www.ssb.no/en/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"
+    },
+    {
+      "id": "url-2d1187b0acaa92dc2b7d",
+      "source": "https://www.ssb.no/en/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene"
+    },
+    {
+      "id": "url-05eff0c57b556f758f3f",
+      "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html"
+    },
+    {
+      "id": "url-aa263f45fa3e2c8ced34",
+      "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html"
+    },
+    {
+      "id": "url-52d8daf6c0b4af030239",
+      "source": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en"
+    }
   ],
-  "duplicates": [],
   "items": [
     {
       "category": "business",
@@ -298,39 +310,41 @@
     }
   ],
   "meta": {
-    "bytes": 3383870,
+    "bytes": 3047847,
     "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
     "coverageComplete": true,
     "coverageGaps": [
       "ghana",
       "kenya",
       "mofcom",
+      "norway",
       "singapore",
+      "uganda-embassy",
       "xinhua-leaders"
     ],
     "cron": "17 11 * * *",
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "event": "schedule",
-    "finished": "2026-12-16T14:30:10.961123+00:00",
-    "githubCreated": "2026-12-16T14:29:20Z",
+    "finished": "2026-12-17T09:58:29.146216+00:00",
+    "githubCreated": "2026-12-17T09:57:23Z",
     "githubEvent": "schedule",
-    "independentlyVerified": 8,
+    "independentlyVerified": 5,
     "latestPublished": "2026-12-16",
     "missingRequired": [],
     "mode": "daily",
     "paidApiCalls": 0,
     "plan": {
-      "day": "2026-12-16",
+      "day": "2026-12-17",
       "mode": "daily",
-      "slot": "2026-12-16T11:17:00+08:00"
+      "slot": "2026-12-17T11:17:00+08:00"
     },
     "policyRequests": 11,
     "reason": "ready",
-    "requests": 45,
-    "runId": "49820150159",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/49820150159",
-    "slot": "2026-12-16T11:17:00+08:00",
-    "started": "2026-12-16T14:29:35.913447+00:00",
+    "requests": 40,
+    "runId": "50026011739",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50026011739",
+    "slot": "2026-12-17T11:17:00+08:00",
+    "started": "2026-12-17T09:57:33.153053+00:00",
     "state": "complete"
   },
   "receipt": {
@@ -340,14 +354,14 @@
     ],
     "coverageComplete": true,
     "cron": "17 11 * * *",
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "event": "schedule",
-    "hash": "c189ad3b97c2983835dafe39eb3dcd69ba4c781b4ce51142720e263fd4bde5cf",
+    "hash": "afc8b1cc20cea28d5daa0fdae229ab0136feec7e4a8b4292f7eac16589590fe9",
     "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
     "manifest": "manifest.json",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/49820150159",
-    "verified": "2026-12-16T14:30:22.500780+00:00",
-    "verifiedRunId": "49820150159"
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50026011739",
+    "verified": "2026-12-17T09:58:38.652513+00:00",
+    "verifiedRunId": "50026011739"
   },
   "revised": []
 }
