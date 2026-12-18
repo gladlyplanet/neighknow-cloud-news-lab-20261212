@@ -1,13 +1,11 @@
 {
-  "added": [],
+  "added": [
+    "govuk-tariff-notice-2026-13"
+  ],
   "duplicates": [
     {
       "id": "url-060e94046bebd39b0a42",
       "source": "https://www.ssb.no/en/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"
-    },
-    {
-      "id": "url-2d1187b0acaa92dc2b7d",
-      "source": "https://www.ssb.no/en/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene"
     },
     {
       "id": "url-05eff0c57b556f758f3f",
@@ -16,13 +14,44 @@
     {
       "id": "url-aa263f45fa3e2c8ced34",
       "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html"
-    },
-    {
-      "id": "url-52d8daf6c0b4af030239",
-      "source": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en"
     }
   ],
   "items": [
+    {
+      "category": "policy",
+      "dateEvidence": "official-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-18T09:43:22.006169+00:00",
+      "found": "2026-12-18T09:43:22.006169+00:00",
+      "id": "govuk-tariff-notice-2026-13",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "issueStage": "announced",
+      "issuer": [
+        "英国税务海关总署",
+        "HM Revenue & Customs"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Threaded rods (Tariff notice 13)",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-17T10:31:39+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13",
+      "sourceId": "uk-tariff",
+      "summary": [
+        "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+        "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国发布第 13 号海关商品归类指引",
+        "Threaded rods (Tariff notice 13)"
+      ]
+    },
     {
       "category": "business",
       "dateEvidence": "official-feed-and-original",
@@ -310,7 +339,7 @@
     }
   ],
   "meta": {
-    "bytes": 3047847,
+    "bytes": 2772141,
     "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
     "coverageComplete": true,
     "coverageGaps": [
@@ -319,32 +348,31 @@
       "mofcom",
       "norway",
       "singapore",
-      "uganda-embassy",
       "xinhua-leaders"
     ],
     "cron": "17 11 * * *",
-    "day": "2026-12-17",
+    "day": "2026-12-18",
     "event": "schedule",
-    "finished": "2026-12-17T09:58:29.146216+00:00",
-    "githubCreated": "2026-12-17T09:57:23Z",
+    "finished": "2026-12-18T09:44:02.053724+00:00",
+    "githubCreated": "2026-12-18T09:43:05Z",
     "githubEvent": "schedule",
-    "independentlyVerified": 5,
-    "latestPublished": "2026-12-16",
+    "independentlyVerified": 4,
+    "latestPublished": "2026-12-17",
     "missingRequired": [],
     "mode": "daily",
     "paidApiCalls": 0,
     "plan": {
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "mode": "daily",
-      "slot": "2026-12-17T11:17:00+08:00"
+      "slot": "2026-12-18T11:17:00+08:00"
     },
     "policyRequests": 11,
     "reason": "ready",
-    "requests": 40,
-    "runId": "50026011739",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50026011739",
-    "slot": "2026-12-17T11:17:00+08:00",
-    "started": "2026-12-17T09:57:33.153053+00:00",
+    "requests": 39,
+    "runId": "50268861694",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50268861694",
+    "slot": "2026-12-18T11:17:00+08:00",
+    "started": "2026-12-18T09:43:18.952823+00:00",
     "state": "complete"
   },
   "receipt": {
@@ -354,14 +382,14 @@
     ],
     "coverageComplete": true,
     "cron": "17 11 * * *",
-    "day": "2026-12-17",
+    "day": "2026-12-18",
     "event": "schedule",
-    "hash": "afc8b1cc20cea28d5daa0fdae229ab0136feec7e4a8b4292f7eac16589590fe9",
+    "hash": "3c66bff2eaa0cd85e5c07a46aa22a0f7774171e5fe6867fe4e8d746e9c623601",
     "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
     "manifest": "manifest.json",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50026011739",
-    "verified": "2026-12-17T09:58:38.652513+00:00",
-    "verifiedRunId": "50026011739"
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50268861694",
+    "verified": "2026-12-18T09:44:12.215984+00:00",
+    "verifiedRunId": "50268861694"
   },
   "revised": []
 }
