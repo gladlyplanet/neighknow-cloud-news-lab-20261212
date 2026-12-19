@@ -1,0 +1,129 @@
+{
+  "blocked": [
+    "nbs-statistics"
+  ],
+  "run": {
+    "bytes": 1986132,
+    "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+    "coverageComplete": false,
+    "coverageGaps": [
+      "ghana",
+      "kenya",
+      "mofcom",
+      "nbs-statistics",
+      "norway",
+      "singapore",
+      "uganda-embassy",
+      "xinhua-leaders"
+    ],
+    "cron": "17 11 * * *",
+    "event": "schedule",
+    "finished": "2026-12-19T09:20:15.587850+00:00",
+    "githubCreated": "2026-12-19T09:19:05Z",
+    "githubEvent": "schedule",
+    "independentlyVerified": 1,
+    "missingRequired": [
+      "nbs-statistics"
+    ],
+    "paidApiCalls": 0,
+    "plan": {
+      "day": "2026-12-19",
+      "mode": "daily",
+      "slot": "2026-12-19T11:17:00+08:00"
+    },
+    "policyRequests": 11,
+    "reason": "ready",
+    "requests": 36,
+    "runId": "50469976590",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50469976590",
+    "started": "2026-12-19T09:19:19.540984+00:00"
+  },
+  "verified": {
+    "https://policy.trade.ec.europa.eu/news/commission-acts-against-imports-silico-manganese-welding-wire-china-2026-12-17_en": {
+      "case": "Commission acts against imports of silico-manganese welding wire from China",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "eu-trade"
+    },
+    "https://policy.trade.ec.europa.eu/news/eu-and-swiss-businesses-will-continue-profit-simplified-certification-machinery-products-until-end-2026-12-18_en": {
+      "case": "EU and Swiss businesses will continue to profit from simplified certification of machinery products until end 2028",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "eu-trade"
+    },
+    "https://www.gov.uk/government/publications/open-general-export-licence-exports-in-support-of-turkish-aerospace-industries-tf-x-programme": {
+      "case": "Guidance: Open general export licence (exports in support of Turkish Aerospace Industries TF-X programme)",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "dbt"
+    },
+    "https://www.gov.uk/government/publications/trade-remedies-notice-safeguard-investigation-on-imports-of-polyethylene-terephthalate/trade-remedies-notice-202636-rejection-of-the-tras-recommendation-to-apply-a-provisional-safeguard-measure-on-imports-of-polyethylene-terephthalat": {
+      "case": "Trade remedies notice 2026/36: rejection of the TRA’s recommendation to apply a provisional safeguard measure on imports of poly(ethylene terephthalate) (PET)",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "uk-remedies"
+    },
+    "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam": {
+      "case": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "uk-remedies"
+    },
+    "https://www.gov.uk/guidance/doors-and-their-frames-and-thresholds-tariff-notice-12": {
+      "case": "Doors and their frames and thresholds (Tariff notice 12)",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "uk-tariff"
+    },
+    "https://www.gov.uk/guidance/gnomes-of-textile-tariff-notice-11": {
+      "case": "Gnomes of textile (Tariff notice 11)",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "uk-tariff"
+    },
+    "https://www.gov.uk/guidance/plastic-tubes-and-fittings-for-use-with-healthcare-infusion-systems-for-administering-liquids-tariff-notice-10": {
+      "case": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
+      "expiresDay": "2026-12-19",
+      "row": null,
+      "sourceId": "uk-tariff"
+    },
+    "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13": {
+      "case": "Threaded rods (Tariff notice 13)",
+      "expiresDay": "2026-12-19",
+      "row": {
+        "category": "policy",
+        "dateEvidence": "official-original",
+        "effective": null,
+        "family": null,
+        "found": "2026-12-19T09:19:21.726667+00:00",
+        "id": "govuk-tariff-notice-2026-13",
+        "index": "https://www.gov.uk/government/collections/tariff-notices",
+        "issueStage": "announced",
+        "issuer": [
+          "英国税务海关总署",
+          "HM Revenue & Customs"
+        ],
+        "kind": "release",
+        "lifecycle": "announced",
+        "notice": null,
+        "originalTitle": "Threaded rods (Tariff notice 13)",
+        "origins": null,
+        "productOriginal": null,
+        "published": "2026-12-17T10:31:39+00:00",
+        "region": "UK",
+        "source": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13",
+        "sourceId": "uk-tariff",
+        "summary": [
+          "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+          "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+        ],
+        "terms": "https://www.gov.uk/help/reuse-govuk-content",
+        "title": [
+          "英国发布第 13 号海关商品归类指引",
+          "Threaded rods (Tariff notice 13)"
+        ]
+      },
+      "sourceId": "uk-tariff"
+    }
+  }
+}
