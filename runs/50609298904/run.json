@@ -1,0 +1,12 @@
+{
+  "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+  "cron": "47 11 * * *",
+  "event": "schedule",
+  "githubCreated": "2026-12-20T09:45:37Z",
+  "githubEvent": "schedule",
+  "plan": null,
+  "reason": "day-already-published",
+  "runId": "50609298904",
+  "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50609298904",
+  "started": "2026-12-20T09:46:05.169878+00:00"
+}
