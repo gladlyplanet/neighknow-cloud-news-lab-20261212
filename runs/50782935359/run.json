@@ -1,0 +1,36 @@
+{
+  "bytes": 2209307,
+  "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+  "coverageComplete": false,
+  "coverageGaps": [
+    "eu-trade",
+    "ghana",
+    "kenya",
+    "mofcom",
+    "norway",
+    "singapore",
+    "xinhua-leaders"
+  ],
+  "cron": "17 11 * * *",
+  "event": "schedule",
+  "finished": "2026-12-21T10:43:48.171007+00:00",
+  "githubCreated": "2026-12-21T10:43:00Z",
+  "githubEvent": "schedule",
+  "independentlyVerified": 3,
+  "missingRequired": [
+    "eu-trade"
+  ],
+  "paidApiCalls": 0,
+  "plan": {
+    "day": "2026-12-21",
+    "mode": "daily",
+    "slot": "2026-12-21T11:17:00+08:00"
+  },
+  "policyRequests": 11,
+  "reason": "ready",
+  "requests": 38,
+  "runId": "50782935359",
+  "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/50782935359",
+  "started": "2026-12-21T10:43:13.087977+00:00",
+  "state": "incomplete"
+}
