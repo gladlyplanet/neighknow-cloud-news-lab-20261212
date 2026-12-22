@@ -1,0 +1,490 @@
+{
+  "bytes": 1390235,
+  "coverageComplete": false,
+  "coverageGaps": [
+    "eu-trade",
+    "ghana",
+    "kenya",
+    "mofcom",
+    "norway",
+    "singapore"
+  ],
+  "decisions": [
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Threaded rods (Tariff notice 13)",
+      "sourceId": "uk-tariff",
+      "url": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Doors and their frames and thresholds (Tariff notice 12)",
+      "sourceId": "uk-tariff",
+      "url": "https://www.gov.uk/guidance/doors-and-their-frames-and-thresholds-tariff-notice-12"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Gnomes of textile (Tariff notice 11)",
+      "sourceId": "uk-tariff",
+      "url": "https://www.gov.uk/guidance/gnomes-of-textile-tariff-notice-11"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "listingTitle": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
+      "sourceId": "uk-tariff",
+      "url": "https://www.gov.uk/guidance/plastic-tubes-and-fittings-for-use-with-healthcare-infusion-systems-for-administering-liquids-tariff-notice-10"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "listingTitle": "Trade remedies notice 2026/36: rejection of the TRA’s recommendation to apply a provisional safeguard measure on imports of poly(ethylene terephthalate) (PET)",
+      "sourceId": "uk-remedies",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notice-safeguard-investigation-on-imports-of-polyethylene-terephthalate/trade-remedies-notice-202636-rejection-of-the-tras-recommendation-to-apply-a-provisional-safeguard-measure-on-imports-of-polyethylene-terephthalat"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "listingTitle": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "sourceId": "uk-remedies",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "listingTitle": "Commission launches WTO dispute against China’s imposition of definitive countervailing duties on dairy products",
+      "sourceId": "eu-trade",
+      "url": "https://policy.trade.ec.europa.eu/news/commission-launches-wto-dispute-against-chinas-imposition-definitive-countervailing-duties-dairy-2026-12-21_en"
+    },
+    {
+      "decision": "single-document-error",
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "listingTitle": "EU industry under growing pressure from import surges",
+      "reason": "missing-title-or-official-publication-date",
+      "sourceId": "eu-trade",
+      "url": "https://policy.trade.ec.europa.eu/news/eu-industry-under-growing-pressure-import-surges-2026-12-18_en"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "listingTitle": "Consumer Price Index in November 2026",
+      "sourceId": "nbs-statistics",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "listingTitle": "Industrial Producer Price Indexes in November 2026",
+      "sourceId": "nbs-statistics",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://beijing.mofa.go.ug/",
+      "listingTitle": "UGANDA AND CHINA STRENGTHEN TRADE AND INVESTMENT TIES THROUGH NEW PARTNERSHIP",
+      "sourceId": "uganda-embassy",
+      "url": "https://beijing.mofa.go.ug/article/uganda-and-china-strengthen-trade-and-investment-ties-through-new-partnership"
+    },
+    {
+      "decision": "resumed-verified-document",
+      "index": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "listingTitle": "Guidance: HSS fixed sum offer permission to appeal process: tariff of reasonable legal costs",
+      "sourceId": "dbt",
+      "url": "https://www.gov.uk/government/publications/hss-fixed-sum-offer-permission-to-appeal-process-tariff-of-reasonable-legal-costs"
+    },
+    {
+      "decision": "source-rights-or-bilingual-review",
+      "feedDate": null,
+      "index": "https://english.news.cn/cnleaders/xistime/Latest.htm",
+      "listingTitle": "Xi chairs CPC leadership meeting to plan earthquake relief efforts in Gansu",
+      "observedStage": "review",
+      "originalTitle": "Xi chairs CPC leadership meeting to plan earthquake relief efforts in Gansu",
+      "published": "2026-12-22",
+      "sourceId": "xinhua-leaders",
+      "topics": [],
+      "url": "https://english.news.cn/20261222/b6248549fa2b4e0abc8eab8ee3d06637/c.html"
+    }
+  ],
+  "finished": "2026-12-22T10:50:20.749008+00:00",
+  "held": [
+    {
+      "category": "leader",
+      "evidenceLinks": [],
+      "observedStage": "review",
+      "originalTitle": "Xi chairs CPC leadership meeting to plan earthquake relief efforts in Gansu",
+      "published": "2026-12-22",
+      "reason": "source-rights-or-bilingual-review",
+      "sourceId": "xinhua-leaders",
+      "topics": [],
+      "url": "https://english.news.cn/20261222/b6248549fa2b4e0abc8eab8ee3d06637/c.html"
+    }
+  ],
+  "independentlyVerified": 3,
+  "missingRequired": [
+    "eu-trade"
+  ],
+  "paidApiCalls": 0,
+  "policyRequests": 5,
+  "requests": 28,
+  "requestsLog": [
+    {
+      "at": "2026-12-22T10:49:53.898737+00:00",
+      "http": 404,
+      "lane": "general",
+      "url": "https://www.ons.gov.uk/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:49:54.052004+00:00",
+      "bytes": 6512,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest"
+    },
+    {
+      "at": "2026-12-22T10:49:54.219597+00:00",
+      "bytes": 1413,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:49:54.344133+00:00",
+      "bytes": 201317,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/collections/tariff-notices"
+    },
+    {
+      "at": "2026-12-22T10:49:54.693845+00:00",
+      "bytes": 143919,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/collections/trade-remedies-notices"
+    },
+    {
+      "at": "2026-12-22T10:49:54.877855+00:00",
+      "bytes": 68031,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notice-safeguard-investigation-on-imports-of-polyethylene-terephthalate"
+    },
+    {
+      "at": "2026-12-22T10:49:55.030353+00:00",
+      "bytes": 70927,
+      "http": 200,
+      "lane": "policy",
+      "url": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping"
+    },
+    {
+      "at": "2026-12-22T10:49:55.188532+00:00",
+      "bytes": 1648,
+      "http": 200,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:49:55.581473+00:00",
+      "bytes": 46001,
+      "http": 200,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/node/2/rss_en"
+    },
+    {
+      "at": "2026-12-22T10:49:55.976761+00:00",
+      "bytes": 79362,
+      "http": 200,
+      "lane": "general",
+      "url": "https://policy.trade.ec.europa.eu/news/eu-industry-under-growing-pressure-import-surges-2026-12-18_en"
+    },
+    {
+      "at": "2026-12-22T10:49:56.322000+00:00",
+      "bytes": 39,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.ssb.no/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:49:56.767406+00:00",
+      "http": 301,
+      "lane": "general",
+      "url": "https://www.ssb.no/en/rss/"
+    },
+    {
+      "at": "2026-12-22T10:49:57.115056+00:00",
+      "bytes": 7616,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.ssb.no/rss/?lang=en"
+    },
+    {
+      "at": "2026-12-22T10:49:57.461047+00:00",
+      "http": 404,
+      "lane": "general",
+      "url": "https://www.stats.gov.cn/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:49:59.301134+00:00",
+      "bytes": 11916,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.stats.gov.cn/english/PressRelease/"
+    },
+    {
+      "at": "2026-12-22T10:50:00.693403+00:00",
+      "bytes": 2027,
+      "http": 200,
+      "lane": "general",
+      "url": "https://beijing.mofa.go.ug/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:50:01.474887+00:00",
+      "bytes": 58042,
+      "http": 200,
+      "lane": "general",
+      "url": "https://beijing.mofa.go.ug/"
+    },
+    {
+      "at": "2026-12-22T10:50:02.884170+00:00",
+      "bytes": 11922,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom"
+    },
+    {
+      "at": "2026-12-22T10:50:02.908398+00:00",
+      "bytes": 14053,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom"
+    },
+    {
+      "at": "2026-12-22T10:50:02.932949+00:00",
+      "http": 404,
+      "lane": "general",
+      "url": "https://english.news.cn/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:50:08.930390+00:00",
+      "bytes": 8492,
+      "http": 200,
+      "lane": "general",
+      "url": "https://english.news.cn/cnleaders/xistime/Latest.htm"
+    },
+    {
+      "at": "2026-12-22T10:50:09.819726+00:00",
+      "bytes": 6910,
+      "http": 200,
+      "lane": "general",
+      "url": "https://english.news.cn/20261222/b6248549fa2b4e0abc8eab8ee3d06637/c.html"
+    },
+    {
+      "at": "2026-12-22T10:50:16.057873+00:00",
+      "http": 403,
+      "lane": "general",
+      "url": "https://www.regjeringen.no/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:50:16.144544+00:00",
+      "error": "URLError",
+      "lane": "general",
+      "url": "https://www.trade.go.ke/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:50:18.287590+00:00",
+      "error": "URLError",
+      "lane": "general",
+      "url": "https://www.motigh.org/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:50:18.783605+00:00",
+      "bytes": 87,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.meti.gov.sg/robots.txt"
+    },
+    {
+      "at": "2026-12-22T10:50:19.608699+00:00",
+      "bytes": 650001,
+      "http": 200,
+      "lane": "general",
+      "url": "https://www.meti.gov.sg/newsroom/"
+    },
+    {
+      "at": "2026-12-22T10:50:19.667347+00:00",
+      "error": "URLError",
+      "lane": "general",
+      "url": "https://english.mofcom.gov.cn/robots.txt"
+    }
+  ],
+  "sourceCoverage": {
+    "dbt": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 13,
+      "index": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "notInspected": 12,
+      "requests": 1,
+      "required": false,
+      "scope": "全球／英国",
+      "status": "complete"
+    },
+    "eu-trade": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 5,
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "itemErrors": 1,
+      "notInspected": 3,
+      "requests": 3,
+      "required": true,
+      "scope": "欧盟",
+      "status": "incomplete"
+    },
+    "fcdo": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "notInspected": 0,
+      "requests": 1,
+      "required": false,
+      "scope": "全球／英国",
+      "status": "complete"
+    },
+    "ghana": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.motigh.org/",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "西非",
+      "status": "incomplete"
+    },
+    "kenya": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.trade.go.ke/index.php/news",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "东非",
+      "status": "incomplete"
+    },
+    "mofcom": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://english.mofcom.gov.cn/News/index.html",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "中国／全球",
+      "status": "incomplete"
+    },
+    "nbs-statistics": {
+      "accepted": 2,
+      "checked": 2,
+      "discovered": 3,
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "notInspected": 1,
+      "requests": 2,
+      "required": true,
+      "scope": "China",
+      "status": "complete"
+    },
+    "norway": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.regjeringen.no/en/aktuelt/news/id2006120/",
+      "reason": "robots unavailable or disallows access",
+      "requests": 1,
+      "required": false,
+      "scope": "北欧",
+      "status": "incomplete"
+    },
+    "ons": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "notInspected": 0,
+      "requests": 2,
+      "required": true,
+      "scope": "UK",
+      "status": "complete"
+    },
+    "singapore": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.meti.gov.sg/newsroom/",
+      "reason": "document exceeds byte ceiling",
+      "requests": 2,
+      "required": false,
+      "scope": "东南亚",
+      "status": "incomplete"
+    },
+    "ssb-statistics": {
+      "accepted": 0,
+      "checked": 0,
+      "discovered": 0,
+      "index": "https://www.ssb.no/en/rss/",
+      "notInspected": 0,
+      "requests": 3,
+      "required": true,
+      "scope": "Norway",
+      "status": "complete"
+    },
+    "uganda-embassy": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 5,
+      "index": "https://beijing.mofa.go.ug/",
+      "notInspected": 4,
+      "requests": 2,
+      "required": false,
+      "scope": "Uganda",
+      "status": "complete"
+    },
+    "uk-remedies": {
+      "accepted": 0,
+      "checked": 2,
+      "discovered": 61,
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "notInspected": 59,
+      "requests": 3,
+      "required": true,
+      "scope": "UK",
+      "status": "complete"
+    },
+    "uk-tariff": {
+      "accepted": 1,
+      "checked": 4,
+      "discovered": 127,
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "notInspected": 123,
+      "requests": 2,
+      "required": true,
+      "scope": "UK",
+      "status": "complete"
+    },
+    "xinhua-leaders": {
+      "accepted": 0,
+      "checked": 1,
+      "discovered": 15,
+      "index": "https://english.news.cn/cnleaders/xistime/Latest.htm",
+      "notInspected": 14,
+      "requests": 3,
+      "required": false,
+      "scope": "中国／全球",
+      "status": "complete"
+    }
+  }
+}

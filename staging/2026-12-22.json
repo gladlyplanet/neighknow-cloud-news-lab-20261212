@@ -3,7 +3,7 @@
     "eu-trade"
   ],
   "run": {
-    "bytes": 2203188,
+    "bytes": 1390235,
     "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
     "coverageComplete": false,
     "coverageGaps": [
@@ -12,13 +12,12 @@
       "kenya",
       "mofcom",
       "norway",
-      "singapore",
-      "xinhua-leaders"
+      "singapore"
     ],
-    "cron": "17 11 * * *",
+    "cron": "47 11 * * *",
     "event": "schedule",
-    "finished": "2026-12-22T10:22:43.245957+00:00",
-    "githubCreated": "2026-12-22T10:21:54Z",
+    "finished": "2026-12-22T10:50:20.749008+00:00",
+    "githubCreated": "2026-12-22T10:49:40Z",
     "githubEvent": "schedule",
     "independentlyVerified": 3,
     "missingRequired": [
@@ -28,14 +27,14 @@
     "plan": {
       "day": "2026-12-22",
       "mode": "daily",
-      "slot": "2026-12-22T11:17:00+08:00"
+      "slot": "2026-12-22T11:47:00+08:00"
     },
-    "policyRequests": 11,
+    "policyRequests": 5,
     "reason": "ready",
-    "requests": 37,
-    "runId": "51032901075",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51032901075",
-    "started": "2026-12-22T10:22:07.313574+00:00"
+    "requests": 28,
+    "runId": "51038356175",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51038356175",
+    "started": "2026-12-22T10:49:53.892205+00:00"
   },
   "verified": {
     "https://beijing.mofa.go.ug/article/uganda-and-china-strengthen-trade-and-investment-ties-through-new-partnership": {
@@ -43,6 +42,12 @@
       "expiresDay": "2026-12-22",
       "row": null,
       "sourceId": "uganda-embassy"
+    },
+    "https://english.news.cn/20261222/b6248549fa2b4e0abc8eab8ee3d06637/c.html": {
+      "case": "Xi chairs CPC leadership meeting to plan earthquake relief efforts in Gansu",
+      "expiresDay": "2026-12-22",
+      "row": null,
+      "sourceId": "xinhua-leaders"
     },
     "https://policy.trade.ec.europa.eu/news/commission-launches-wto-dispute-against-chinas-imposition-definitive-countervailing-duties-dairy-2026-12-21_en": {
       "case": "Commission launches WTO dispute against China’s imposition of definitive countervailing duties on dairy products",
