@@ -1,0 +1,210 @@
+{
+  "blocked": [
+    "eu-trade"
+  ],
+  "run": {
+    "bytes": 2220811,
+    "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+    "coverageComplete": false,
+    "coverageGaps": [
+      "eu-trade",
+      "ghana",
+      "kenya",
+      "mofcom",
+      "norway",
+      "singapore",
+      "uganda-embassy"
+    ],
+    "cron": "17 11 * * *",
+    "event": "schedule",
+    "finished": "2026-12-23T10:14:29.786926+00:00",
+    "githubCreated": "2026-12-23T10:13:27Z",
+    "githubEvent": "schedule",
+    "independentlyVerified": 3,
+    "missingRequired": [
+      "eu-trade"
+    ],
+    "paidApiCalls": 0,
+    "plan": {
+      "day": "2026-12-23",
+      "mode": "daily",
+      "slot": "2026-12-23T11:17:00+08:00"
+    },
+    "policyRequests": 11,
+    "reason": "ready",
+    "requests": 40,
+    "runId": "51306659135",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51306659135",
+    "started": "2026-12-23T10:13:54.396744+00:00"
+  },
+  "verified": {
+    "https://english.news.cn/20261223/af2bc5090fa540a298ea60916bc91a31/c.html": {
+      "case": "Xi calls for efforts to ensure retired officials lead happy, productive lives",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "xinhua-leaders"
+    },
+    "https://policy.trade.ec.europa.eu/news/commission-launches-wto-dispute-against-chinas-imposition-definitive-countervailing-duties-dairy-2026-12-21_en": {
+      "case": "Commission launches WTO dispute against China’s imposition of definitive countervailing duties on dairy products",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "eu-trade"
+    },
+    "https://www.gov.uk/government/publications/trade-remedies-notice-safeguard-investigation-on-imports-of-polyethylene-terephthalate/trade-remedies-notice-202636-rejection-of-the-tras-recommendation-to-apply-a-provisional-safeguard-measure-on-imports-of-polyethylene-terephthalat": {
+      "case": "Trade remedies notice 2026/36: rejection of the TRA’s recommendation to apply a provisional safeguard measure on imports of poly(ethylene terephthalate) (PET)",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "uk-remedies"
+    },
+    "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam": {
+      "case": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "uk-remedies"
+    },
+    "https://www.gov.uk/government/publications/uk-vietnam-fta-committees-on-trade-in-goods-and-customs-meeting-report-6-november-2025": {
+      "case": "Transparency data: UK-Vietnam FTA committees on Trade in Goods and Customs – meeting report, 6 November 2025",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "dbt"
+    },
+    "https://www.gov.uk/guidance/doors-and-their-frames-and-thresholds-tariff-notice-12": {
+      "case": "Doors and their frames and thresholds (Tariff notice 12)",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "uk-tariff"
+    },
+    "https://www.gov.uk/guidance/gnomes-of-textile-tariff-notice-11": {
+      "case": "Gnomes of textile (Tariff notice 11)",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "uk-tariff"
+    },
+    "https://www.gov.uk/guidance/plastic-tubes-and-fittings-for-use-with-healthcare-infusion-systems-for-administering-liquids-tariff-notice-10": {
+      "case": "Plastic tubes and fittings for use with healthcare infusion systems for administering liquids (Tariff notice 10)",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "uk-tariff"
+    },
+    "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13": {
+      "case": "Threaded rods (Tariff notice 13)",
+      "expiresDay": "2026-12-23",
+      "row": {
+        "category": "policy",
+        "dateEvidence": "official-original",
+        "effective": null,
+        "family": null,
+        "found": "2026-12-23T10:13:55.164285+00:00",
+        "id": "govuk-tariff-notice-2026-13",
+        "index": "https://www.gov.uk/government/collections/tariff-notices",
+        "issueStage": "announced",
+        "issuer": [
+          "英国税务海关总署",
+          "HM Revenue & Customs"
+        ],
+        "kind": "release",
+        "lifecycle": "announced",
+        "notice": null,
+        "originalTitle": "Threaded rods (Tariff notice 13)",
+        "origins": null,
+        "productOriginal": null,
+        "published": "2026-12-17T10:31:00+00:00",
+        "region": "UK",
+        "source": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13",
+        "sourceId": "uk-tariff",
+        "summary": [
+          "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+          "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+        ],
+        "terms": "https://www.gov.uk/help/reuse-govuk-content",
+        "title": [
+          "英国发布第 13 号海关商品归类指引",
+          "Threaded rods (Tariff notice 13)"
+        ]
+      },
+      "sourceId": "uk-tariff"
+    },
+    "https://www.ons.gov.uk/releases/foreigndirectinvestmentcontributionstotradeuk2023": {
+      "case": "Foreign direct investment, contributions to UK trade: 2023",
+      "expiresDay": "2026-12-23",
+      "row": null,
+      "sourceId": "ons"
+    },
+    "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html": {
+      "case": "Industrial Producer Price Indexes in November 2026",
+      "expiresDay": "2026-12-23",
+      "row": {
+        "category": "business",
+        "dateEvidence": "official-original",
+        "effective": null,
+        "family": null,
+        "found": "2026-12-23T10:14:05.835716+00:00",
+        "id": "url-aa263f45fa3e2c8ced34",
+        "index": "https://www.stats.gov.cn/english/PressRelease/",
+        "issueStage": "announced",
+        "issuer": [
+          "中国国家统计局",
+          "National Bureau of Statistics of China"
+        ],
+        "kind": "release",
+        "lifecycle": "announced",
+        "notice": null,
+        "originalTitle": "Industrial Producer Price Indexes in November 2026",
+        "origins": null,
+        "productOriginal": null,
+        "published": "2026-12-10T09:30:00+08:00",
+        "region": "China",
+        "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html",
+        "sourceId": "nbs-statistics",
+        "summary": [
+          "国家统计局发布中国2026年11月工业生产者价格指数，数据和口径见官方原文。",
+          "The National Bureau of Statistics of China released industrial producer price indexes for November 2026. See the official release for the figures and definitions."
+        ],
+        "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+        "title": [
+          "中国国家统计局发布2026年11月工业生产者价格指数",
+          "Industrial Producer Price Indexes in November 2026"
+        ]
+      },
+      "sourceId": "nbs-statistics"
+    },
+    "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html": {
+      "case": "Consumer Price Index in November 2026",
+      "expiresDay": "2026-12-23",
+      "row": {
+        "category": "business",
+        "dateEvidence": "official-original",
+        "effective": null,
+        "family": null,
+        "found": "2026-12-23T10:14:04.243460+00:00",
+        "id": "url-05eff0c57b556f758f3f",
+        "index": "https://www.stats.gov.cn/english/PressRelease/",
+        "issueStage": "announced",
+        "issuer": [
+          "中国国家统计局",
+          "National Bureau of Statistics of China"
+        ],
+        "kind": "release",
+        "lifecycle": "announced",
+        "notice": null,
+        "originalTitle": "Consumer Price Index in November 2026",
+        "origins": null,
+        "productOriginal": null,
+        "published": "2026-12-10T09:30:00+08:00",
+        "region": "China",
+        "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
+        "sourceId": "nbs-statistics",
+        "summary": [
+          "国家统计局发布中国2026年11月居民消费价格指数，数据和口径见官方原文。",
+          "The National Bureau of Statistics of China released consumer price index for November 2026. See the official release for the figures and definitions."
+        ],
+        "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+        "title": [
+          "中国国家统计局发布2026年11月居民消费价格指数",
+          "Consumer Price Index in November 2026"
+        ]
+      },
+      "sourceId": "nbs-statistics"
+    }
+  }
+}
