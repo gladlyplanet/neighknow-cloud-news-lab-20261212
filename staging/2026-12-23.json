@@ -1,9 +1,10 @@
 {
   "blocked": [
-    "eu-trade"
+    "eu-trade",
+    "nbs-statistics"
   ],
   "run": {
-    "bytes": 2220811,
+    "bytes": 1410143,
     "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
     "coverageComplete": false,
     "coverageGaps": [
@@ -11,38 +12,40 @@
       "ghana",
       "kenya",
       "mofcom",
+      "nbs-statistics",
       "norway",
       "singapore",
-      "uganda-embassy"
+      "xinhua-leaders"
     ],
-    "cron": "17 11 * * *",
+    "cron": "47 11 * * *",
     "event": "schedule",
-    "finished": "2026-12-23T10:14:29.786926+00:00",
-    "githubCreated": "2026-12-23T10:13:27Z",
+    "finished": "2026-12-23T10:57:50.028918+00:00",
+    "githubCreated": "2026-12-23T10:57:05Z",
     "githubEvent": "schedule",
-    "independentlyVerified": 3,
+    "independentlyVerified": 1,
     "missingRequired": [
-      "eu-trade"
+      "eu-trade",
+      "nbs-statistics"
     ],
     "paidApiCalls": 0,
     "plan": {
       "day": "2026-12-23",
       "mode": "daily",
-      "slot": "2026-12-23T11:17:00+08:00"
+      "slot": "2026-12-23T11:47:00+08:00"
     },
-    "policyRequests": 11,
+    "policyRequests": 5,
     "reason": "ready",
-    "requests": 40,
-    "runId": "51306659135",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51306659135",
-    "started": "2026-12-23T10:13:54.396744+00:00"
+    "requests": 28,
+    "runId": "51314995293",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51314995293",
+    "started": "2026-12-23T10:57:18.616708+00:00"
   },
   "verified": {
-    "https://english.news.cn/20261223/af2bc5090fa540a298ea60916bc91a31/c.html": {
-      "case": "Xi calls for efforts to ensure retired officials lead happy, productive lives",
+    "https://beijing.mofa.go.ug/article/uganda-and-china-strengthen-trade-and-investment-ties-through-new-partnership": {
+      "case": "UGANDA AND CHINA STRENGTHEN TRADE AND INVESTMENT TIES THROUGH NEW PARTNERSHIP",
       "expiresDay": "2026-12-23",
       "row": null,
-      "sourceId": "xinhua-leaders"
+      "sourceId": "uganda-embassy"
     },
     "https://policy.trade.ec.europa.eu/news/commission-launches-wto-dispute-against-chinas-imposition-definitive-countervailing-duties-dairy-2026-12-21_en": {
       "case": "Commission launches WTO dispute against China’s imposition of definitive countervailing duties on dairy products",
@@ -129,82 +132,6 @@
       "expiresDay": "2026-12-23",
       "row": null,
       "sourceId": "ons"
-    },
-    "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html": {
-      "case": "Industrial Producer Price Indexes in November 2026",
-      "expiresDay": "2026-12-23",
-      "row": {
-        "category": "business",
-        "dateEvidence": "official-original",
-        "effective": null,
-        "family": null,
-        "found": "2026-12-23T10:14:05.835716+00:00",
-        "id": "url-aa263f45fa3e2c8ced34",
-        "index": "https://www.stats.gov.cn/english/PressRelease/",
-        "issueStage": "announced",
-        "issuer": [
-          "中国国家统计局",
-          "National Bureau of Statistics of China"
-        ],
-        "kind": "release",
-        "lifecycle": "announced",
-        "notice": null,
-        "originalTitle": "Industrial Producer Price Indexes in November 2026",
-        "origins": null,
-        "productOriginal": null,
-        "published": "2026-12-10T09:30:00+08:00",
-        "region": "China",
-        "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html",
-        "sourceId": "nbs-statistics",
-        "summary": [
-          "国家统计局发布中国2026年11月工业生产者价格指数，数据和口径见官方原文。",
-          "The National Bureau of Statistics of China released industrial producer price indexes for November 2026. See the official release for the figures and definitions."
-        ],
-        "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
-        "title": [
-          "中国国家统计局发布2026年11月工业生产者价格指数",
-          "Industrial Producer Price Indexes in November 2026"
-        ]
-      },
-      "sourceId": "nbs-statistics"
-    },
-    "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html": {
-      "case": "Consumer Price Index in November 2026",
-      "expiresDay": "2026-12-23",
-      "row": {
-        "category": "business",
-        "dateEvidence": "official-original",
-        "effective": null,
-        "family": null,
-        "found": "2026-12-23T10:14:04.243460+00:00",
-        "id": "url-05eff0c57b556f758f3f",
-        "index": "https://www.stats.gov.cn/english/PressRelease/",
-        "issueStage": "announced",
-        "issuer": [
-          "中国国家统计局",
-          "National Bureau of Statistics of China"
-        ],
-        "kind": "release",
-        "lifecycle": "announced",
-        "notice": null,
-        "originalTitle": "Consumer Price Index in November 2026",
-        "origins": null,
-        "productOriginal": null,
-        "published": "2026-12-10T09:30:00+08:00",
-        "region": "China",
-        "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
-        "sourceId": "nbs-statistics",
-        "summary": [
-          "国家统计局发布中国2026年11月居民消费价格指数，数据和口径见官方原文。",
-          "The National Bureau of Statistics of China released consumer price index for November 2026. See the official release for the figures and definitions."
-        ],
-        "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
-        "title": [
-          "中国国家统计局发布2026年11月居民消费价格指数",
-          "Consumer Price Index in November 2026"
-        ]
-      },
-      "sourceId": "nbs-statistics"
     }
   }
 }
