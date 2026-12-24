@@ -1,0 +1,16 @@
+{
+  "bilingualChecks": [
+    "zh-CN",
+    "en"
+  ],
+  "coverageComplete": true,
+  "cron": "17 11 * * *",
+  "day": "2026-12-24",
+  "event": "schedule",
+  "hash": "1be4612dd94d3c1ff0c3255dd5fd3662314a4830318f14c01c7da36a98dbfae1",
+  "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
+  "manifest": "manifest.json",
+  "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51566016829",
+  "verified": "2026-12-24T10:31:20.969610+00:00",
+  "verifiedRunId": "51566016829"
+}
