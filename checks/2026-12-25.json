@@ -1,0 +1,385 @@
+{
+  "added": [],
+  "duplicates": [
+    {
+      "id": "govuk-tariff-notice-2026-13",
+      "source": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13"
+    }
+  ],
+  "items": [
+    {
+      "category": "policy",
+      "dateEvidence": "official-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-18T09:43:22.006169+00:00",
+      "found": "2026-12-18T09:43:22.006169+00:00",
+      "id": "govuk-tariff-notice-2026-13",
+      "index": "https://www.gov.uk/government/collections/tariff-notices",
+      "issueStage": "announced",
+      "issuer": [
+        "英国税务海关总署",
+        "HM Revenue & Customs"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Threaded rods (Tariff notice 13)",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-17T10:31:39+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13",
+      "sourceId": "uk-tariff",
+      "summary": [
+        "英国海关商品归类指引。适用品名按官方原文列示，归类号与适用条件以原文为准。",
+        "UK customs classification guidance for the products named in the official title. The source specifies the classification and conditions."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国发布第 13 号海关商品归类指引",
+        "Threaded rods (Tariff notice 13)"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:36.600817+00:00",
+      "found": "2026-12-16T14:29:36.600817+00:00",
+      "id": "ons-producer-price-inflation-2026-11",
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "issueStage": "announced",
+      "issuer": [
+        "英国国家统计局",
+        "Office for National Statistics"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Producer price inflation, UK: November 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-16",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.ons.gov.uk/releases/producerpriceinflationuknovember2026",
+      "sourceId": "ons",
+      "summary": [
+        "英国国家统计局发布2026年11月的生产者价格通胀统计。",
+        "The ONS released producer price inflation for November 2026."
+      ],
+      "terms": "https://www.ons.gov.uk/help/termsandconditions",
+      "title": [
+        "2026年11月英国生产者价格通胀统计",
+        "Producer price inflation, UK: November 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:36.345405+00:00",
+      "found": "2026-12-16T14:29:36.345405+00:00",
+      "id": "ons-consumer-price-inflation-2026-11",
+      "index": "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=12&page=1&release-type=type-published&sort=date-newest",
+      "issueStage": "announced",
+      "issuer": [
+        "英国国家统计局",
+        "Office for National Statistics"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Consumer price inflation, UK: November 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-16",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026",
+      "sourceId": "ons",
+      "summary": [
+        "英国国家统计局发布2026年11月的消费价格通胀统计。",
+        "The ONS released consumer price inflation for November 2026."
+      ],
+      "terms": "https://www.ons.gov.uk/help/termsandconditions",
+      "title": [
+        "2026年11月英国消费价格通胀统计",
+        "Consumer price inflation, UK: November 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:43.909328+00:00",
+      "found": "2026-12-16T14:29:43.909328+00:00",
+      "id": "url-060e94046bebd39b0a42",
+      "index": "https://www.ssb.no/en/rss/",
+      "issueStage": "announced",
+      "issuer": [
+        "挪威统计局",
+        "Statistics Norway"
+      ],
+      "kind": "updating-statistical-series",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "External trade in goods",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-15T08:00:00+01:00",
+      "region": "Norway",
+      "revisions": [],
+      "source": "https://www.ssb.no/en/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer",
+      "sourceId": "ssb-statistics",
+      "summary": [
+        "挪威统计局于 2026-12-15 更新货物贸易统计，统计口径及数据见原文。",
+        "Statistics Norway updated its external trade in goods on 2026-12-15. See the official release for the series and definitions."
+      ],
+      "terms": "https://www.ssb.no/en/diverse/lisens",
+      "title": [
+        "挪威统计局更新货物贸易统计",
+        "External trade in goods"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:45.092288+00:00",
+      "found": "2026-12-16T14:29:45.092288+00:00",
+      "id": "url-2d1187b0acaa92dc2b7d",
+      "index": "https://www.ssb.no/en/rss/",
+      "issueStage": "announced",
+      "issuer": [
+        "挪威统计局",
+        "Statistics Norway"
+      ],
+      "kind": "updating-statistical-series",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Economic trends",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-14T08:00:00+01:00",
+      "region": "Norway",
+      "revisions": [],
+      "source": "https://www.ssb.no/en/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene",
+      "sourceId": "ssb-statistics",
+      "summary": [
+        "挪威统计局于 2026-12-14 更新经济趋势统计，统计口径及数据见原文。",
+        "Statistics Norway updated its economic trends on 2026-12-14. See the official release for the series and definitions."
+      ],
+      "terms": "https://www.ssb.no/en/diverse/lisens",
+      "title": [
+        "挪威统计局更新经济趋势统计",
+        "Economic trends"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:55.510707+00:00",
+      "found": "2026-12-16T14:29:55.510707+00:00",
+      "id": "url-aa263f45fa3e2c8ced34",
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "issueStage": "announced",
+      "issuer": [
+        "中国国家统计局",
+        "National Bureau of Statistics of China"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Industrial Producer Price Indexes in November 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-10T09:30:00+08:00",
+      "region": "China",
+      "revisions": [],
+      "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html",
+      "sourceId": "nbs-statistics",
+      "summary": [
+        "国家统计局发布中国2026年11月工业生产者价格指数，数据和口径见官方原文。",
+        "The National Bureau of Statistics of China released industrial producer price indexes for November 2026. See the official release for the figures and definitions."
+      ],
+      "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+      "title": [
+        "中国国家统计局发布2026年11月工业生产者价格指数",
+        "Industrial Producer Price Indexes in November 2026"
+      ]
+    },
+    {
+      "category": "business",
+      "dateEvidence": "official-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:51.834770+00:00",
+      "found": "2026-12-16T14:29:51.834770+00:00",
+      "id": "url-05eff0c57b556f758f3f",
+      "index": "https://www.stats.gov.cn/english/PressRelease/",
+      "issueStage": "announced",
+      "issuer": [
+        "中国国家统计局",
+        "National Bureau of Statistics of China"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "Consumer Price Index in November 2026",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-10T09:30:00+08:00",
+      "region": "China",
+      "revisions": [],
+      "source": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
+      "sourceId": "nbs-statistics",
+      "summary": [
+        "国家统计局发布中国2026年11月居民消费价格指数，数据和口径见官方原文。",
+        "The National Bureau of Statistics of China released consumer price index for November 2026. See the official release for the figures and definitions."
+      ],
+      "terms": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+      "title": [
+        "中国国家统计局发布2026年11月居民消费价格指数",
+        "Consumer Price Index in November 2026"
+      ]
+    },
+    {
+      "category": "policy",
+      "dateEvidence": "official-feed-and-original",
+      "effective": null,
+      "family": null,
+      "firstFound": "2026-12-16T14:29:40.600668+00:00",
+      "found": "2026-12-16T14:29:40.600668+00:00",
+      "id": "url-52d8daf6c0b4af030239",
+      "index": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+      "issueStage": "announced",
+      "issuer": [
+        "欧盟委员会贸易与经济安全总司",
+        "European Commission, DG Trade and Economic Security"
+      ],
+      "kind": "release",
+      "lifecycle": "announced",
+      "notice": null,
+      "originalTitle": "WTO examines EU trade policy and practices",
+      "origins": null,
+      "productOriginal": null,
+      "published": "2026-12-08T14:07:43+01:00",
+      "region": "欧盟",
+      "revisions": [],
+      "source": "https://policy.trade.ec.europa.eu/news/wto-examines-eu-trade-policy-and-practices-2026-12-08_en",
+      "sourceId": "eu-trade",
+      "summary": [
+        "欧盟委员会发布了世贸组织审议欧盟贸易政策及做法的消息。具体讨论议题见官方原文。",
+        "The European Commission reported on the WTO review of the EU’s trade policy and practices. See the official article for the topics discussed."
+      ],
+      "terms": "https://commission.europa.eu/legal-notice_en",
+      "title": [
+        "世贸组织审议欧盟贸易政策与做法",
+        "WTO examines EU trade policy and practices"
+      ]
+    },
+    {
+      "category": "policy",
+      "dateEvidence": "official-original",
+      "effective": "2026-12-04",
+      "family": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping",
+      "firstFound": "2026-12-16T14:29:38.607925+00:00",
+      "found": "2026-12-16T14:29:38.607925+00:00",
+      "id": "govuk-doc-2026-34",
+      "index": "https://www.gov.uk/government/collections/trade-remedies-notices",
+      "issueStage": "registration",
+      "issuer": [
+        "英国商业与贸易部",
+        "Department for Business and Trade"
+      ],
+      "kind": "release",
+      "lifecycle": "registration",
+      "notice": "2026/34",
+      "originalTitle": "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam",
+      "origins": [
+        "India",
+        "Taiwan",
+        "Turkey",
+        "Vietnam"
+      ],
+      "productOriginal": "coated steel products",
+      "published": "2026-12-03T10:00:03+00:00",
+      "region": "UK",
+      "revisions": [],
+      "source": "https://www.gov.uk/government/publications/trade-remedies-notices-coated-steel-products-from-india-taiwan-turkey-and-vietnam-anti-dumping/trade-remedies-notice-202634-registration-of-imports-of-coated-steel-products-from-india-taiwan-turkey-and-vietnam",
+      "sourceId": "uk-remedies",
+      "summary": [
+        "公告所列商品登记自 2026-12-04 起适用，原产地为印度、中国台湾、土耳其、越南。登记公告未设定最终反倾销税。调查结案后的状态需另查。",
+        "Registration from 2026-12-04 applies to the goods and origins specified in the notice. The notice does not set a definitive anti-dumping duty. Check later case status separately."
+      ],
+      "terms": "https://www.gov.uk/help/reuse-govuk-content",
+      "title": [
+        "英国公布对原产于印度、中国台湾、土耳其、越南的特定商品的进口登记安排（2026/34）",
+        "Trade remedies notice 2026/34: registration of imports of coated steel products from India, Taiwan, Turkey and Vietnam"
+      ]
+    }
+  ],
+  "meta": {
+    "bytes": 2581490,
+    "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+    "coverageComplete": true,
+    "coverageGaps": [
+      "ghana",
+      "kenya",
+      "mofcom",
+      "norway",
+      "singapore",
+      "xinhua-leaders"
+    ],
+    "cron": "17 11 * * *",
+    "day": "2026-12-25",
+    "event": "schedule",
+    "finished": "2026-12-25T10:41:46.311421+00:00",
+    "githubCreated": "2026-12-25T10:41:03Z",
+    "githubEvent": "schedule",
+    "independentlyVerified": 1,
+    "latestPublished": "2026-12-17",
+    "missingRequired": [],
+    "mode": "daily",
+    "paidApiCalls": 0,
+    "plan": {
+      "day": "2026-12-25",
+      "mode": "daily",
+      "slot": "2026-12-25T11:17:00+08:00"
+    },
+    "policyRequests": 11,
+    "reason": "ready",
+    "requests": 40,
+    "runId": "51772104420",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51772104420",
+    "slot": "2026-12-25T11:17:00+08:00",
+    "started": "2026-12-25T10:41:16.685856+00:00",
+    "state": "complete"
+  },
+  "receipt": {
+    "bilingualChecks": [
+      "zh-CN",
+      "en"
+    ],
+    "coverageComplete": true,
+    "cron": "17 11 * * *",
+    "day": "2026-12-25",
+    "event": "schedule",
+    "hash": "2597dba7705bf6582e74e9118ad2239721ee92625799b8add43fd1a30135bf80",
+    "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
+    "manifest": "manifest.json",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51772104420",
+    "verified": "2026-12-25T10:41:55.318953+00:00",
+    "verifiedRunId": "51772104420"
+  },
+  "revised": []
+}

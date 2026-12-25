@@ -329,7 +329,7 @@
     }
   ],
   "meta": {
-    "bytes": 2342400,
+    "bytes": 2581490,
     "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
     "coverageComplete": true,
     "coverageGaps": [
@@ -341,10 +341,10 @@
       "xinhua-leaders"
     ],
     "cron": "17 11 * * *",
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "event": "schedule",
-    "finished": "2026-12-24T10:31:11.906192+00:00",
-    "githubCreated": "2026-12-24T10:30:24Z",
+    "finished": "2026-12-25T10:41:46.311421+00:00",
+    "githubCreated": "2026-12-25T10:41:03Z",
     "githubEvent": "schedule",
     "independentlyVerified": 1,
     "latestPublished": "2026-12-17",
@@ -352,17 +352,17 @@
     "mode": "daily",
     "paidApiCalls": 0,
     "plan": {
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "mode": "daily",
-      "slot": "2026-12-24T11:17:00+08:00"
+      "slot": "2026-12-25T11:17:00+08:00"
     },
     "policyRequests": 11,
     "reason": "ready",
     "requests": 40,
-    "runId": "51566016829",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51566016829",
-    "slot": "2026-12-24T11:17:00+08:00",
-    "started": "2026-12-24T10:30:38.042049+00:00",
+    "runId": "51772104420",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51772104420",
+    "slot": "2026-12-25T11:17:00+08:00",
+    "started": "2026-12-25T10:41:16.685856+00:00",
     "state": "complete"
   },
   "receipt": {
@@ -372,14 +372,14 @@
     ],
     "coverageComplete": true,
     "cron": "17 11 * * *",
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "event": "schedule",
-    "hash": "1be4612dd94d3c1ff0c3255dd5fd3662314a4830318f14c01c7da36a98dbfae1",
+    "hash": "2597dba7705bf6582e74e9118ad2239721ee92625799b8add43fd1a30135bf80",
     "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
     "manifest": "manifest.json",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51566016829",
-    "verified": "2026-12-24T10:31:20.969610+00:00",
-    "verifiedRunId": "51566016829"
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51772104420",
+    "verified": "2026-12-25T10:41:55.318953+00:00",
+    "verifiedRunId": "51772104420"
   },
   "revised": []
 }
