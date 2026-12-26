@@ -1,0 +1,38 @@
+{
+  "added": 0,
+  "bytes": 2475189,
+  "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
+  "coverageComplete": true,
+  "coverageGaps": [
+    "ghana",
+    "kenya",
+    "mofcom",
+    "norway",
+    "singapore",
+    "uganda-embassy",
+    "xinhua-leaders"
+  ],
+  "cron": "17 11 * * *",
+  "duplicates": 1,
+  "event": "schedule",
+  "expectedHash": "560491af24493edcf79e037373d8fa1320e0fa3fa4ef12d02a865a17d88be43e",
+  "finished": "2026-12-26T10:10:06.101242+00:00",
+  "githubCreated": "2026-12-26T10:09:12Z",
+  "githubEvent": "schedule",
+  "independentlyVerified": 1,
+  "missingRequired": [],
+  "paidApiCalls": 0,
+  "plan": {
+    "day": "2026-12-26",
+    "mode": "daily",
+    "slot": "2026-12-26T11:17:00+08:00"
+  },
+  "policyRequests": 11,
+  "reason": "ready",
+  "requests": 38,
+  "revised": 0,
+  "runId": "51932631623",
+  "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/51932631623",
+  "started": "2026-12-26T10:09:25.715261+00:00",
+  "state": "needs-deploy"
+}
