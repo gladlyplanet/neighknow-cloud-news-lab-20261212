@@ -1,8 +1,11 @@
 {
-  "added": [
-    "govuk-tariff-notice-2026-14"
+  "added": [],
+  "duplicates": [
+    {
+      "id": "govuk-tariff-notice-2026-14",
+      "source": "https://www.gov.uk/guidance/commission-implementing-regulation-eu-20262646-various-amended-and-repealed-regulations-tariff-notice-14"
+    }
   ],
-  "duplicates": [],
   "items": [
     {
       "category": "policy",
@@ -361,7 +364,7 @@
     }
   ],
   "meta": {
-    "bytes": 2230215,
+    "bytes": 2173818,
     "commit": "85cbeb88e06a5338e436d6e1ce0ad61e8a12bc78",
     "coverageComplete": true,
     "coverageGaps": [
@@ -370,14 +373,13 @@
       "mofcom",
       "norway",
       "singapore",
-      "uganda-embassy",
-      "xinhua-leaders"
+      "uganda-embassy"
     ],
     "cron": "17 11 * * *",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "event": "schedule",
-    "finished": "2026-12-31T11:07:35.453057+00:00",
-    "githubCreated": "2026-12-31T11:06:33Z",
+    "finished": "2027-01-01T11:14:29.407066+00:00",
+    "githubCreated": "2027-01-01T11:13:40Z",
     "githubEvent": "schedule",
     "independentlyVerified": 1,
     "latestPublished": "2026-12-30",
@@ -385,17 +387,17 @@
     "mode": "daily",
     "paidApiCalls": 0,
     "plan": {
-      "day": "2026-12-31",
+      "day": "2027-01-01",
       "mode": "daily",
-      "slot": "2026-12-31T11:17:00+08:00"
+      "slot": "2027-01-01T11:17:00+08:00"
     },
     "policyRequests": 11,
     "reason": "ready",
-    "requests": 36,
-    "runId": "52953388810",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/52953388810",
-    "slot": "2026-12-31T11:17:00+08:00",
-    "started": "2026-12-31T11:06:57.689296+00:00",
+    "requests": 35,
+    "runId": "53130459898",
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/53130459898",
+    "slot": "2027-01-01T11:17:00+08:00",
+    "started": "2027-01-01T11:13:50.772877+00:00",
     "state": "complete"
   },
   "receipt": {
@@ -405,14 +407,14 @@
     ],
     "coverageComplete": true,
     "cron": "17 11 * * *",
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "event": "schedule",
-    "hash": "0f835662b23ddf7e1709fe0c85d9c63e64decb250e07975f871f2bf1b9eef99c",
+    "hash": "06d58758f345363aedcc0390f4f3d9fadcb1df9bc613b5cbcb4944f9fadf34d3",
     "liveUrl": "https://gladlyplanet.github.io/neighknow-cloud-news-lab-20261212/",
     "manifest": "manifest.json",
-    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/52953388810",
-    "verified": "2026-12-31T11:07:44.355461+00:00",
-    "verifiedRunId": "52953388810"
+    "runUrl": "https://github.com/gladlyplanet/neighknow-cloud-news-lab-20261212/actions/runs/53130459898",
+    "verified": "2027-01-01T11:14:39.721096+00:00",
+    "verifiedRunId": "53130459898"
   },
   "revised": []
 }
